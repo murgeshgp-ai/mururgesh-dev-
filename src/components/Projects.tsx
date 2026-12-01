@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Github, ExternalLink, ArrowUpRight, X, Check } from 'lucide-react'
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
+import { AnimatePresence, motion } from 'framer-motion'
 import SectionHeader from './SectionHeader'
 import { projects, type Project, type ProjectCategory } from '../data/portfolio'
+import {
+  EASE_OUT_EXPO,
+  SPRING_SNAPPY,
+  VIEWPORT_ONCE,
+  staggerContainer,
+  scaleRevealItem,
+} from './MotionPrimitives'
 
 const FILTERS: { label: string; value: 'All' | ProjectCategory }[] = [
   { label: 'All',        value: 'All' },
@@ -34,14 +41,22 @@ function ProjectModal({
   }, [onClose])
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby={`modal-title-${project.id}`}
       onClick={onClose}
     >
-      <div
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
         className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] shadow-[0_32px_80px_-16px_var(--shadow)]"
         onClick={e => e.stopPropagation()}
       >
@@ -63,14 +78,15 @@ function ProjectModal({
             </div>
           )}
 
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.92 }}
             onClick={onClose}
             aria-label="Close project details"
             className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-[#080D18]/85 text-[#F4F7FA] border border-white/15 hover:border-[#B7F34A] hover:text-[#B7F34A] inline-flex items-center justify-center transition-colors duration-150 cursor-pointer"
           >
             <X size={18} />
-          </button>
+          </motion.button>
         </div>
 
         {/* Body */}
@@ -188,8 +204,8 @@ function ProjectModal({
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }
 
@@ -204,8 +220,16 @@ function ProjectCard({
   const isHackathon = project.status === 'Hackathon Project'
 
   return (
-    <article className="surface-card surface-card-interactive group rounded-2xl overflow-hidden flex flex-col">
-      {/* Cover Visual */}
+    <motion.article
+      layout
+      variants={scaleRevealItem}
+      initial="hidden"
+      whileInView="visible"
+      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
+      viewport={VIEWPORT_ONCE}
+      className="project-card-hover group rounded-2xl overflow-hidden flex flex-col"
+    >
+      {/* Cover Visual with Subtle Image Zoom */}
       <button
         type="button"
         onClick={() => onSelect(project)}
@@ -219,7 +243,7 @@ function ProjectCard({
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-[var(--bg-2)] text-center">
@@ -250,7 +274,7 @@ function ProjectCard({
           </span>
         </div>
 
-        <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[var(--text)] mb-2.5 group-hover:text-[var(--accent)] transition-colors duration-150">
+        <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[var(--text)] mb-2.5 group-hover:text-[var(--accent)] transition-colors duration-200">
           <button
             type="button"
             onClick={() => onSelect(project)}
@@ -280,10 +304,13 @@ function ProjectCard({
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer whitespace-nowrap py-1"
+            className="group/btn inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer whitespace-nowrap py-1"
           >
             Case Study
-            <ArrowUpRight size={15} />
+            <ArrowUpRight
+              size={15}
+              className="transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+            />
           </button>
 
           <div className="flex items-center gap-2">
@@ -318,12 +345,11 @@ function ProjectCard({
           </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   )
 }
 
 export default function Projects() {
-  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.08 })
   const [activeFilter, setActiveFilter] = useState<'All' | ProjectCategory>('All')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
@@ -346,13 +372,20 @@ export default function Projects() {
             type="button"
             onClick={() => setActiveFilter(value)}
             aria-pressed={active}
-            className={`px-3.5 py-2 min-h-[36px] text-xs font-semibold rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`relative px-3.5 py-2 min-h-[36px] text-xs font-semibold rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
               active
-                ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                ? 'text-[var(--accent-ink)]'
                 : 'text-[var(--text-3)] hover:text-[var(--text)]'
             }`}
           >
-            {label}
+            {active && (
+              <motion.span
+                layoutId="project-filter-active"
+                transition={SPRING_SNAPPY}
+                className="absolute inset-0 rounded-lg bg-[var(--accent)]"
+              />
+            )}
+            <span className="relative z-10">{label}</span>
           </button>
         )
       })}
@@ -369,27 +402,34 @@ export default function Projects() {
           action={filterControls}
         />
 
-        <div
-          ref={ref}
-          data-visible={isVisible}
-          className="reveal-block grid md:grid-cols-2 gap-7"
+        <motion.div
+          layout
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="grid md:grid-cols-2 gap-7"
         >
-          {filtered.map(project => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onSelect={setSelectedProject}
-            />
-          ))}
-        </div>
+          <AnimatePresence mode="popLayout">
+            {filtered.map(project => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onSelect={setSelectedProject}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      )}
+      <AnimatePresence>
+        {selectedProject && (
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   )
 }

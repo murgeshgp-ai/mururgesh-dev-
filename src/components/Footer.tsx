@@ -1,5 +1,7 @@
 import { Github, Mail, ArrowUpRight } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { personal } from '../data/portfolio'
+import { EASE_OUT_EXPO, VIEWPORT_ONCE } from './MotionPrimitives'
 
 const FOOTER_LINKS = [
   { label: 'About',      id: 'about' },
@@ -17,7 +19,13 @@ export default function Footer() {
 
   return (
     <footer className="bg-[var(--bg)] border-t border-[var(--border)]">
-      <div className="max-w-6xl mx-auto px-6 py-12">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={VIEWPORT_ONCE}
+        transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+        className="max-w-6xl mx-auto px-6 py-12"
+      >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
           {/* Identity */}
           <div>
@@ -72,10 +80,13 @@ export default function Footer() {
               href={personal.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg btn-secondary whitespace-nowrap"
+              className="group inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg btn-secondary whitespace-nowrap"
             >
               Resume
-              <ArrowUpRight size={13} />
+              <ArrowUpRight
+                size={13}
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </a>
           </div>
         </div>
@@ -87,7 +98,7 @@ export default function Footer() {
           </p>
           <p>{personal.location}</p>
         </div>
-      </div>
+      </motion.div>
     </footer>
   )
 }

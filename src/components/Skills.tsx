@@ -1,10 +1,9 @@
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
+import { motion } from 'framer-motion'
 import SectionHeader from './SectionHeader'
 import { skills } from '../data/portfolio'
+import { VIEWPORT_ONCE, staggerContainer, scaleRevealItem } from './MotionPrimitives'
 
 export default function Skills() {
-  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 })
-
   return (
     <section
       id="skills"
@@ -17,16 +16,19 @@ export default function Skills() {
           subtitle="Technologies and tools I work with across my projects."
         />
 
-        <div
-          ref={ref}
-          data-visible={isVisible}
-          className="reveal-block grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {skills.map((group, gi) => {
             const isAI = group.category === 'AI Technologies'
             return (
-              <div
+              <motion.div
                 key={group.category}
+                variants={scaleRevealItem}
                 className={`surface-card surface-card-interactive rounded-2xl p-6 sm:p-7 flex flex-col ${
                   isAI ? 'md:col-span-2 lg:col-span-2' : ''
                 }`}
@@ -50,7 +52,7 @@ export default function Skills() {
                   {group.category}
                 </h3>
 
-                {/* Hairline Skill List */}
+                {/* Hairline Skill List with Subtle Micro-Slide */}
                 <ul
                   className={`mt-auto divide-y divide-[var(--border)] border-t border-[var(--border)] ${
                     isAI ? 'sm:grid sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0' : ''
@@ -63,7 +65,7 @@ export default function Skills() {
                         isAI && si > 0 ? 'border-t border-[var(--border)] sm:border-t-0' : ''
                       }`}
                     >
-                      <span className="text-[15px] font-medium text-[var(--text-2)] group-hover:text-[var(--text)] transition-colors duration-150">
+                      <span className="text-[15px] font-medium text-[var(--text-2)] group-hover:text-[var(--text)] transition-[color,transform] duration-150 group-hover:translate-x-1">
                         {skill}
                       </span>
                       <span
@@ -78,10 +80,10 @@ export default function Skills() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             )
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   )

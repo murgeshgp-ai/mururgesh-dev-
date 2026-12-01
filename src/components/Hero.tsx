@@ -1,19 +1,22 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ArrowRight, Download, Github, Mail, MapPin, ArrowDown } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { personal, projects, hackathons } from '../data/portfolio'
-import { useReducedMotion } from '../hooks/useReducedMotion'
+import { EASE_OUT_EXPO, staggerFastContainer, fadeUpItem } from './MotionPrimitives'
+
+const HEADLINE_LINES = [
+  ['Murgesh', 'Girish'],
+  ['Pasarada'],
+]
+
+const TAGLINE_PARTS = [
+  { text: 'Building Ideas.', colorClass: 'text-[var(--accent)]' },
+  { text: 'Exploring AI.', colorClass: 'text-[var(--accent-2)]' },
+  { text: 'Creating Solutions.', colorClass: 'text-[var(--text-2)]' },
+]
 
 export default function Hero() {
-  const [mounted, setMounted] = useState(false)
   const [imgError, setImgError] = useState(false)
-  const reduced = useReducedMotion()
-
-  useEffect(() => {
-    const t = setTimeout(() => setMounted(true), 40)
-    return () => clearTimeout(t)
-  }, [])
-
-  const show = mounted || reduced
 
   const overviewItems = [
     { label: 'Program', value: 'B.E. Computer Science' },
@@ -29,54 +32,125 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden arch-grid pt-24 pb-12 lg:pt-28 lg:pb-16"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-24 pb-12 lg:pt-28 lg:pb-16"
     >
-      {/* Subtle Architectural Radial Depth */}
-      <div className="absolute inset-0 hero-radial-primary pointer-events-none" aria-hidden="true" />
-      <div className="absolute inset-0 hero-radial-secondary pointer-events-none" aria-hidden="true" />
+      {/* Subtle Masked Background Grid & Ambient Drifting Lighting */}
+      <div className="absolute inset-0 arch-grid-mask pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full ambient-orb-primary blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-[12%] -right-24 w-[560px] h-[560px] rounded-full ambient-orb-secondary blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="max-w-6xl mx-auto px-6 w-full relative z-10">
         {/* Main 2-Column Split */}
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-12 items-center">
-          {/* Left Column: Editorial Typography & Actions */}
-          <div
-            className={`lg:col-span-7 transition-[opacity,transform] duration-600 ease-out ${
-              show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-            }`}
-          >
-            {/* Quiet Unboxed Editorial Kicker */}
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* Left Column: Choreographed Entrance & Animated Headline */}
+          <div className="lg:col-span-7">
+            {/* Editorial Kicker with Animated Accent Hairline */}
             <div className="flex items-center gap-3 mb-6">
-              <span className="h-px w-8 bg-[var(--accent)]" aria-hidden="true" />
-              <p className="font-mono-tech text-xs sm:text-[13px] font-medium text-[var(--text-3)]">
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
+                className="h-px w-8 origin-left bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)]"
+                aria-hidden="true"
+              />
+              <motion.p
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.45, delay: 0.06, ease: EASE_OUT_EXPO }}
+                className="font-mono-tech text-xs sm:text-[13px] font-medium text-[var(--text-3)]"
+              >
                 {personal.title}
                 <span className="mx-2 text-[var(--text-4)]" aria-hidden="true">·</span>
                 <span className="text-[var(--accent-2)]">{personal.semester}</span>
-              </p>
+              </motion.p>
             </div>
 
-            {/* Display Name */}
-            <h1 className="font-display font-bold tracking-[-0.038em] leading-[1.02] text-[var(--text)] text-[clamp(2.8rem,5.6vw,4.65rem)] mb-5">
-              Murgesh Girish
-              <span className="block text-[var(--text)]">
-                Pasarada
-                <span className="text-[var(--accent)]" aria-hidden="true">.</span>
-              </span>
+            {/* Masked Word-by-Word Animated Headline */}
+            <h1 className="font-display font-bold tracking-[-0.038em] leading-[1.03] text-[var(--text)] text-[clamp(2.8rem,5.6vw,4.65rem)] mb-5">
+              {HEADLINE_LINES.map((words, lineIndex) => (
+                <span key={lineIndex} className="block overflow-hidden pb-1">
+                  <span className="inline-flex flex-wrap gap-x-[0.26em]">
+                    {words.map((word, wordIndex) => {
+                      const order = lineIndex * 2 + wordIndex
+                      const isLast = lineIndex === HEADLINE_LINES.length - 1 && wordIndex === words.length - 1
+                      return (
+                        <motion.span
+                          key={word}
+                          initial={{ y: '105%', opacity: 0 }}
+                          animate={{ y: '0%', opacity: 1 }}
+                          transition={{
+                            duration: 0.62,
+                            delay: 0.08 + order * 0.075,
+                            ease: EASE_OUT_EXPO,
+                          }}
+                          className="inline-block will-change-transform"
+                        >
+                          {word}
+                          {isLast && (
+                            <motion.span
+                              initial={{ opacity: 0, scale: 0.6 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              transition={{
+                                duration: 0.35,
+                                delay: 0.36,
+                                ease: EASE_OUT_EXPO,
+                              }}
+                              className="inline-block text-[var(--accent)]"
+                              aria-hidden="true"
+                            >
+                              .
+                            </motion.span>
+                          )}
+                        </motion.span>
+                      )
+                    })}
+                  </span>
+                </span>
+              ))}
             </h1>
 
-            {/* Tagline with Balanced Accent Hierarchy */}
-            <p className="font-display text-lg sm:text-xl font-semibold tracking-[-0.015em] leading-snug mb-5">
-              <span className="text-[var(--accent)]">Building Ideas.</span>{' '}
-              <span className="text-[var(--accent-2)]">Exploring AI.</span>{' '}
-              <span className="text-[var(--text-2)]">Creating Solutions.</span>
+            {/* Animated Staggered Tagline Phrases */}
+            <p className="font-display text-lg sm:text-xl font-semibold tracking-[-0.015em] leading-snug mb-5 flex flex-wrap gap-x-2">
+              {TAGLINE_PARTS.map((part, idx) => (
+                <motion.span
+                  key={part.text}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.48,
+                    delay: 0.28 + idx * 0.07,
+                    ease: EASE_OUT_EXPO,
+                  }}
+                  className={part.colorClass}
+                >
+                  {part.text}
+                </motion.span>
+              ))}
             </p>
 
             {/* Lead Description */}
-            <p className="text-[15px] sm:text-base leading-[1.72] text-[var(--text-3)] max-w-[54ch] mb-9">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.42, ease: EASE_OUT_EXPO }}
+              className="text-[15px] sm:text-base leading-[1.72] text-[var(--text-3)] max-w-[54ch] mb-9"
+            >
               {personal.heroDescription}
-            </p>
+            </motion.p>
 
-            {/* Primary + Secondary Action Row */}
-            <div className="flex flex-wrap items-center gap-3 mb-9">
+            {/* Animated Primary + Secondary CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.48, ease: EASE_OUT_EXPO }}
+              className="flex flex-wrap items-center gap-3 mb-9"
+            >
               <button
                 type="button"
                 onClick={() =>
@@ -87,7 +161,7 @@ export default function Hero() {
                 View Projects
                 <ArrowRight
                   size={16}
-                  className="transition-transform duration-150 group-hover:translate-x-0.5"
+                  className="transition-transform duration-200 ease-out group-hover:translate-x-1"
                 />
               </button>
 
@@ -95,9 +169,12 @@ export default function Hero() {
                 href={personal.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-medium rounded-xl btn-secondary whitespace-nowrap shrink-0"
+                className="group inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-medium rounded-xl btn-secondary whitespace-nowrap shrink-0"
               >
-                <Download size={15} />
+                <Download
+                  size={15}
+                  className="transition-transform duration-200 ease-out group-hover:translate-y-0.5"
+                />
                 Resume
               </a>
 
@@ -105,15 +182,23 @@ export default function Hero() {
                 href={personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-medium rounded-xl btn-secondary-cyan whitespace-nowrap shrink-0"
+                className="group inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-medium rounded-xl btn-secondary-cyan whitespace-nowrap shrink-0"
               >
-                <Github size={15} />
+                <Github
+                  size={15}
+                  className="transition-transform duration-200 ease-out group-hover:scale-110"
+                />
                 GitHub
               </a>
-            </div>
+            </motion.div>
 
             {/* Clean Contact & Location Metadata Line */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-[var(--text-3)]">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.56, ease: EASE_OUT_EXPO }}
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-[var(--text-3)]"
+            >
               <a
                 href={`mailto:${personal.email}`}
                 className="inline-flex items-center gap-2 hover:text-[var(--accent)] transition-colors duration-150"
@@ -126,34 +211,41 @@ export default function Hero() {
                 <MapPin size={14} className="text-[var(--accent-2)] shrink-0" />
                 <span>{personal.location}</span>
               </span>
-            </div>
+            </motion.div>
           </div>
 
-          {/* Right Column: Architectural Studio Portrait Frame */}
-          <div
-            className={`lg:col-span-5 flex justify-center lg:justify-end transition-[opacity,transform] duration-700 delay-100 ease-out ${
-              show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-            }`}
+          {/* Right Column: Animated Studio Portrait Showcase */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.68, delay: 0.16, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[360px] sm:max-w-[390px]">
+            <div className="relative w-full max-w-[360px] sm:max-w-[390px] group">
               {/* Soft Ambient Aura behind Portrait */}
               <div
-                className="absolute -inset-4 rounded-[28px] bg-gradient-to-br from-[var(--accent)]/15 via-[var(--accent-2)]/15 to-transparent blur-2xl pointer-events-none"
+                className="absolute -inset-4 rounded-[28px] bg-gradient-to-br from-[var(--accent)]/16 via-[var(--accent-2)]/16 to-transparent blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                 aria-hidden="true"
               />
 
-              {/* Subtle Architectural Corner Registration Marks */}
-              <span
-                className="absolute -top-2 -left-2 w-5 h-5 border-t-2 border-l-2 border-[var(--accent)] rounded-tl-md pointer-events-none"
+              {/* Architectural Corner Registration Marks */}
+              <motion.span
+                initial={{ opacity: 0, x: -4, y: -4 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.42, ease: EASE_OUT_EXPO }}
+                className="absolute -top-2 -left-2 w-5 h-5 border-t-2 border-l-2 border-[var(--accent)] rounded-tl-md pointer-events-none transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
-              <span
-                className="absolute -bottom-2 -right-2 w-5 h-5 border-b-2 border-r-2 border-[var(--accent-2)] rounded-br-md pointer-events-none"
+              <motion.span
+                initial={{ opacity: 0, x: 4, y: 4 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.46, ease: EASE_OUT_EXPO }}
+                className="absolute -bottom-2 -right-2 w-5 h-5 border-b-2 border-r-2 border-[var(--accent-2)] rounded-br-md pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                 aria-hidden="true"
               />
 
-              {/* Outer Frame (r_outer = 20px, padding = 8px => r_inner = 12px) */}
-              <div className="relative rounded-[20px] p-2 bg-[var(--surface)] border border-[var(--border-strong)] shadow-[0_28px_64px_-20px_var(--shadow)]">
+              {/* Outer Frame */}
+              <div className="relative rounded-[20px] p-2 bg-[var(--surface)] border border-[var(--border-strong)] shadow-[0_28px_64px_-20px_var(--shadow)] transition-[border-color,box-shadow] duration-300 group-hover:border-[color-mix(in_srgb,var(--accent)_35%,var(--border-strong))]">
                 <div className="relative aspect-[4/4.6] w-full rounded-[12px] overflow-hidden bg-[var(--bg-2)]">
                   {!imgError ? (
                     <img
@@ -161,7 +253,7 @@ export default function Hero() {
                       alt={personal.name}
                       referrerPolicy="no-referrer"
                       onError={() => setImgError(true)}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.025]"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-[var(--surface)] p-6 text-center">
@@ -175,7 +267,7 @@ export default function Hero() {
                     </div>
                   )}
 
-                  {/* Measured Bottom Contrast Scrim for Overlaid Identity */}
+                  {/* Measured Bottom Contrast Scrim */}
                   <div className="absolute inset-x-0 bottom-0 h-32 portrait-scrim pointer-events-none" />
 
                   <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col gap-1">
@@ -199,18 +291,20 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Full-Width Verified Overview Strip */}
-        <div
-          className={`mt-14 lg:mt-16 border-t border-b border-[var(--border)] grid grid-cols-2 lg:grid-cols-4 transition-[opacity,transform] duration-700 delay-200 ease-out ${
-            show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
+        {/* Full-Width Verified Overview Strip with Staggered Reveal */}
+        <motion.div
+          variants={staggerFastContainer}
+          initial="hidden"
+          animate="visible"
+          className="mt-14 lg:mt-16 border-t border-b border-[var(--border)] grid grid-cols-2 lg:grid-cols-4"
         >
           {overviewItems.map((item, idx) => (
-            <div
+            <motion.div
               key={item.label}
+              variants={fadeUpItem}
               className={`py-5 px-4 sm:px-5 ${
                 idx % 2 === 1 ? 'border-l border-[var(--border)]' : ''
               } ${idx >= 2 ? 'border-t lg:border-t-0 lg:border-l border-[var(--border)]' : ''}`}
@@ -225,24 +319,32 @@ export default function Hero() {
               >
                 {item.value}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Minimal Scroll Prompt */}
-        <div className="mt-8 flex justify-center">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.7, ease: EASE_OUT_EXPO }}
+          className="mt-8 flex justify-center"
+        >
           <button
             type="button"
             onClick={() =>
               document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
             }
             aria-label="Scroll to About section"
-            className="inline-flex items-center gap-2 text-xs text-[var(--text-4)] hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer py-1 px-2"
+            className="group inline-flex items-center gap-2 text-xs text-[var(--text-4)] hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer py-1 px-2"
           >
             <span className="font-mono-tech tracking-[0.14em]">Explore portfolio</span>
-            <ArrowDown size={13} />
+            <ArrowDown
+              size={13}
+              className="transition-transform duration-200 group-hover:translate-y-0.5"
+            />
           </button>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

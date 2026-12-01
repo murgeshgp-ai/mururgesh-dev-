@@ -1,7 +1,14 @@
 import { Code2, Brain, Lightbulb, GraduationCap, Download } from 'lucide-react'
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
+import { motion } from 'framer-motion'
 import SectionHeader from './SectionHeader'
 import { personal } from '../data/portfolio'
+import {
+  VIEWPORT_ONCE,
+  staggerContainer,
+  staggerFastContainer,
+  fadeUpItem,
+  scaleRevealItem,
+} from './MotionPrimitives'
 
 const FOCUS_AREAS = [
   {
@@ -38,8 +45,6 @@ const PROFILE_FACTS = [
 ]
 
 export default function About() {
-  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 })
-
   return (
     <section id="about" className="py-24 lg:py-32 relative border-t border-[var(--border)]">
       <div className="max-w-6xl mx-auto px-6">
@@ -49,42 +54,59 @@ export default function About() {
           subtitle="Engineering fundamentals paired with curiosity for practical software and applied AI."
         />
 
-        <div
-          ref={ref}
-          data-visible={isVisible}
-          className="reveal-block grid lg:grid-cols-12 gap-12 lg:gap-14 items-start"
-        >
-          {/* Narrative Column */}
-          <div className="lg:col-span-6 space-y-5">
-            <p className="text-base sm:text-[17px] leading-[1.75] text-[var(--text-2)]">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          {/* Narrative Column with Staggered Paragraph Reveal */}
+          <motion.div
+            variants={staggerFastContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+            className="lg:col-span-6 space-y-5"
+          >
+            <motion.p
+              variants={fadeUpItem}
+              className="text-base sm:text-[17px] leading-[1.75] text-[var(--text-2)]"
+            >
               I'm a third-semester Computer Science Engineering student at P.E.S. Institute of
               Technology and Management, currently pursuing my B.E. with a CGPA of{' '}
               <strong className="font-mono-tech font-semibold text-[var(--accent)]">
                 8.46/10
               </strong>
               .
-            </p>
+            </motion.p>
 
-            <p className="text-[15px] leading-[1.75] text-[var(--text-3)]">
+            <motion.p
+              variants={fadeUpItem}
+              className="text-[15px] leading-[1.75] text-[var(--text-3)]"
+            >
               My interest in technology started with wanting to understand how software works, and
               that curiosity has grown into building actual projects. Right now I focus on web
               development and exploring how AI tools like the Google Gemini API can make
               applications genuinely smarter.
-            </p>
+            </motion.p>
 
-            <p className="text-[15px] leading-[1.75] text-[var(--text-3)]">
+            <motion.p
+              variants={fadeUpItem}
+              className="text-[15px] leading-[1.75] text-[var(--text-3)]"
+            >
               Beyond coursework, I've built projects spanning plant care AI, rainwater harvesting
               feasibility and multilingual sentiment analysis — each one pushing me to learn
               something new and practical.
-            </p>
+            </motion.p>
 
-            <p className="text-[15px] leading-[1.75] text-[var(--text-3)]">
+            <motion.p
+              variants={fadeUpItem}
+              className="text-[15px] leading-[1.75] text-[var(--text-3)]"
+            >
               I've also participated in hackathons including the Smart India Hackathon and Code
               Arena 2026 at BIET, Davanagere, gaining experience working in teams under pressure.
-            </p>
+            </motion.p>
 
             {/* Hairline Profile Metadata Strip */}
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 pt-6 mt-6 border-t border-[var(--border)]">
+            <motion.dl
+              variants={fadeUpItem}
+              className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 pt-6 mt-6 border-t border-[var(--border)]"
+            >
               {PROFILE_FACTS.map(({ label, value }) => (
                 <div key={label}>
                   <dt className="text-xs text-[var(--text-4)] mb-1">{label}</dt>
@@ -93,34 +115,44 @@ export default function About() {
                   </dd>
                 </div>
               ))}
-            </dl>
+            </motion.dl>
 
             {/* Resume CTA */}
-            <div className="pt-4">
+            <motion.div variants={fadeUpItem} className="pt-4">
               <a
                 href={personal.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] text-sm font-semibold rounded-xl btn-secondary whitespace-nowrap"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] text-sm font-semibold rounded-xl btn-secondary whitespace-nowrap"
               >
-                <Download size={15} />
+                <Download
+                  size={15}
+                  className="transition-transform duration-150 group-hover:translate-y-0.5"
+                />
                 View Resume
               </a>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          {/* Focus Areas Grid */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Focus Areas Grid with Staggered Scale Reveal */}
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+            className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4"
+          >
             {FOCUS_AREAS.map(({ icon: Icon, label, desc, accent }) => {
               const isSecondary = accent === 'secondary'
               return (
-                <div
+                <motion.div
                   key={label}
-                  className="surface-card surface-card-interactive rounded-2xl p-6 flex flex-col justify-between"
+                  variants={scaleRevealItem}
+                  className="surface-card surface-card-interactive group rounded-2xl p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center mb-5 ${
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center mb-5 transition-transform duration-200 group-hover:scale-105 ${
                         isSecondary
                           ? 'bg-[var(--accent-dim2)] text-[var(--accent-2)]'
                           : 'bg-[var(--accent-dim)] text-[var(--accent)]'
@@ -135,10 +167,10 @@ export default function About() {
                       {desc}
                     </p>
                   </div>
-                </div>
+                </motion.div>
               )
             })}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
