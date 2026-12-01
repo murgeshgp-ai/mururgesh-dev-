@@ -3,84 +3,84 @@ import SectionHeader from './SectionHeader'
 import { skills } from '../data/portfolio'
 
 export default function Skills() {
-  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>()
+  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 })
 
   return (
-    <section id="skills" className="py-28" style={{ background: 'var(--bg-2)' }}>
+    <section
+      id="skills"
+      className="py-24 lg:py-32 bg-[var(--bg-2)] border-t border-[var(--border)]"
+    >
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeader
-          index="01 — Skills"
+          index="02. Skills"
           title="Technical Skills"
           subtitle="Technologies and tools I work with across my projects."
         />
 
-        <div ref={ref} className="space-y-10">
-          {skills.map((group, gi) => (
-            <div
-              key={group.category}
-              style={{
-                opacity: isVisible ? 1 : 0,
-                transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-                transition: `opacity 0.6s ease ${gi * 80}ms, transform 0.6s cubic-bezier(0.16,1,0.3,1) ${gi * 80}ms`,
-              }}
-            >
-              {/* Category header */}
-              <div className="flex items-center gap-3 mb-5">
-                <span
-                  className="text-xs font-mono tracking-widest uppercase"
-                  style={{ color: 'var(--accent)', opacity: 0.6 }}
-                >
-                  {String(gi + 1).padStart(2, '0')}
-                </span>
-                <span
-                  className="text-sm font-bold tracking-wide"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif", color: 'var(--text-2)' }}
-                >
-                  {group.category}
-                </span>
-                <span className="flex-1 h-px" style={{ background: 'var(--border)' }} />
-              </div>
-
-              {/* Chips */}
-              <div className="flex flex-wrap gap-2.5">
-                {group.skills.map((skill, si) => (
-                  <div
-                    key={skill}
-                    className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg cursor-default"
-                    style={{
-                      border: '1px solid var(--border)',
-                      background: 'var(--surface)',
-                      opacity: isVisible ? 1 : 0,
-                      transform: isVisible ? 'translateY(0) scale(1)' : 'translateY(10px) scale(0.95)',
-                      transition: `opacity 0.5s ease ${gi * 80 + si * 40}ms, transform 0.5s cubic-bezier(0.34,1.56,0.64,1) ${gi * 80 + si * 40}ms, border-color 0.2s, background 0.2s, box-shadow 0.2s`,
-                    }}
-                    onMouseEnter={e => {
-                      const el = e.currentTarget as HTMLElement
-                      el.style.borderColor = 'var(--accent)'
-                      el.style.background = 'var(--surface-2)'
-                      el.style.boxShadow = '0 4px 16px var(--accent-glow)'
-                    }}
-                    onMouseLeave={e => {
-                      const el = e.currentTarget as HTMLElement
-                      el.style.borderColor = 'var(--border)'
-                      el.style.background = 'var(--surface)'
-                      el.style.boxShadow = 'none'
-                    }}
+        <div
+          ref={ref}
+          data-visible={isVisible}
+          className="reveal-block grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
+          {skills.map((group, gi) => {
+            const isAI = group.category === 'AI Technologies'
+            return (
+              <div
+                key={group.category}
+                className={`surface-card surface-card-interactive rounded-2xl p-6 sm:p-7 flex flex-col ${
+                  isAI ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                {/* Category Header */}
+                <div className="flex items-center justify-between gap-4 mb-5">
+                  <span
+                    className={`font-mono-tech text-xs font-medium ${
+                      isAI ? 'text-[var(--accent-2)]' : 'text-[var(--accent)]'
+                    }`}
                   >
-                    <div
-                      className="w-6 h-6 rounded-md flex items-center justify-center shrink-0 text-[9px] font-mono font-bold"
-                      style={{ background: 'var(--accent-dim)', color: 'var(--accent)' }}
+                    {String(gi + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-mono-tech text-xs text-[var(--text-4)]">
+                    {group.skills.length}{' '}
+                    {group.skills.length === 1 ? 'item' : 'items'}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[var(--text)] mb-5">
+                  {group.category}
+                </h3>
+
+                {/* Hairline Skill List */}
+                <ul
+                  className={`mt-auto divide-y divide-[var(--border)] border-t border-[var(--border)] ${
+                    isAI ? 'sm:grid sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0' : ''
+                  }`}
+                >
+                  {group.skills.map((skill, si) => (
+                    <li
+                      key={skill}
+                      className={`py-3 flex items-center justify-between gap-3 group ${
+                        isAI && si > 0 ? 'border-t border-[var(--border)] sm:border-t-0' : ''
+                      }`}
                     >
-                      {skill.slice(0, 2).toUpperCase()}
-                    </div>
-                    <span className="text-sm font-medium" style={{ color: 'var(--text-2)' }}>
-                      {skill}
-                    </span>
-                  </div>
-                ))}
+                      <span className="text-[15px] font-medium text-[var(--text-2)] group-hover:text-[var(--text)] transition-colors duration-150">
+                        {skill}
+                      </span>
+                      <span
+                        className={`font-mono-tech text-[11px] transition-colors duration-150 ${
+                          isAI
+                            ? 'text-[var(--text-4)] group-hover:text-[var(--accent-2)]'
+                            : 'text-[var(--text-4)] group-hover:text-[var(--accent)]'
+                        }`}
+                      >
+                        {String(si + 1).padStart(2, '0')}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

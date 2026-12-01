@@ -12,14 +12,15 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 function ScrollProgress() {
-  const [width, setWidth] = useState(0)
+  const [progress, setProgress] = useState(0)
 
   useEffect(() => {
     const update = () => {
       const { scrollTop, scrollHeight, clientHeight } = document.documentElement
-      const pct = scrollHeight <= clientHeight ? 0 : (scrollTop / (scrollHeight - clientHeight)) * 100
-      setWidth(pct)
+      const ratio = scrollHeight <= clientHeight ? 0 : scrollTop / (scrollHeight - clientHeight)
+      setProgress(Math.min(1, Math.max(0, ratio)))
     }
+    update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)
   }, [])
@@ -27,9 +28,10 @@ function ScrollProgress() {
   return (
     <div
       className="scroll-progress"
-      style={{ width: `${width}%` }}
+      style={{ transform: `scaleX(${progress})` }}
       role="progressbar"
-      aria-valuenow={Math.round(width)}
+      aria-label="Reading progress"
+      aria-valuenow={Math.round(progress * 100)}
       aria-valuemin={0}
       aria-valuemax={100}
     />
@@ -40,18 +42,19 @@ function BackToTop() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 400)
+    const onScroll = () => setVisible(window.scrollY > 420)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
     <button
+      type="button"
       className={`back-to-top ${visible ? 'visible' : ''}`}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Back to top"
     >
-      <ArrowUp size={16} />
+      <ArrowUp size={17} />
     </button>
   )
 }
@@ -59,7 +62,7 @@ function BackToTop() {
 export default function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
         <ScrollProgress />
         <Navbar />
         <main>

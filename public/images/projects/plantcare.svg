@@ -1,75 +1,91 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
-  <rect width="800" height="450" fill="#0d1a0f"/>
-  <!-- Background grid -->
-  <pattern id="g" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a2e1c" stroke-width="1"/>
-  </pattern>
-  <rect width="800" height="450" fill="url(#g)"/>
-  <!-- Glow -->
-  <ellipse cx="400" cy="225" rx="280" ry="180" fill="rgba(57,255,20,0.04)"/>
-  <!-- Dashboard frame -->
-  <rect x="80" y="60" width="640" height="330" rx="8" fill="#0f1f11" stroke="#1e3320" stroke-width="1.5"/>
-  <!-- Top bar -->
-  <rect x="80" y="60" width="640" height="40" rx="8" fill="#141f15"/>
-  <rect x="80" y="88" width="640" height="12" fill="#141f15"/>
-  <circle cx="108" cy="80" r="6" fill="#1e3320"/>
-  <circle cx="128" cy="80" r="6" fill="#1e3320"/>
-  <circle cx="148" cy="80" r="6" fill="#39ff14" fill-opacity="0.6"/>
-  <text x="200" y="85" fill="#39ff14" font-family="monospace" font-size="12" opacity="0.8">SproutCare — Plant Care AI</text>
+  <defs>
+    <linearGradient id="bg-pc" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080D18"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <radialGradient id="glow-pc" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#B7F34A" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#62D9E8" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#080D18" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-pc" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E2D42" stroke-width="0.75" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg-pc)"/>
+  <rect width="800" height="450" fill="url(#grid-pc)"/>
+  <rect width="800" height="450" fill="url(#glow-pc)"/>
+
+  <!-- Window Shell -->
+  <rect x="64" y="48" width="672" height="354" rx="14" fill="#101827" stroke="#22344D" stroke-width="1.25"/>
+  <!-- Top Bar -->
+  <path d="M64 62C64 54.268 70.268 48 78 48H722C729.732 48 736 54.268 736 62V86H64V62Z" fill="#131F30"/>
+  <line x1="64" y1="86" x2="736" y2="86" stroke="#1E2D42" stroke-width="1"/>
+  <circle cx="90" cy="67" r="4.5" fill="#2A3F5C"/>
+  <circle cx="106" cy="67" r="4.5" fill="#2A3F5C"/>
+  <circle cx="122" cy="67" r="4.5" fill="#B7F34A" opacity="0.8"/>
+  <text x="148" y="71" fill="#F4F7FA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" opacity="0.85">PlantCare AI · Vision &amp; Schedule Workspace</text>
+
   <!-- Sidebar -->
-  <rect x="80" y="100" width="140" height="290" fill="#0d180e"/>
-  <rect x="92" y="120" width="116" height="32" rx="4" fill="#1a3020"/>
-  <text x="104" y="141" fill="#39ff14" font-family="monospace" font-size="11">My Plants</text>
-  <rect x="92" y="160" width="116" height="28" rx="4" fill="transparent"/>
-  <text x="104" y="179" fill="#3a5a3c" font-family="monospace" font-size="11">Reminders</text>
-  <rect x="92" y="195" width="116" height="28" rx="4" fill="transparent"/>
-  <text x="104" y="214" fill="#3a5a3c" font-family="monospace" font-size="11">AI Identify</text>
-  <rect x="92" y="230" width="116" height="28" rx="4" fill="transparent"/>
-  <text x="104" y="249" fill="#3a5a3c" font-family="monospace" font-size="11">Health Score</text>
-  <!-- Main content -->
-  <!-- Plant card 1 -->
-  <rect x="240" y="110" width="140" height="120" rx="6" fill="#0f1f11" stroke="#1e3320" stroke-width="1"/>
-  <rect x="240" y="110" width="140" height="60" rx="6" fill="#152218"/>
-  <rect x="240" y="148" width="140" height="22" fill="#152218"/>
-  <!-- Leaf icon simplified -->
-  <path d="M295 125 Q310 110 325 125 Q315 145 295 140 Z" fill="#39ff14" opacity="0.7"/>
-  <path d="M310 140 L310 155" stroke="#39ff14" stroke-width="1.5" opacity="0.5"/>
-  <text x="252" y="185" fill="#c8e8ca" font-family="monospace" font-size="10">Monstera</text>
-  <rect x="252" y="192" width="40" height="6" rx="3" fill="#39ff14" opacity="0.3"/>
-  <rect x="252" y="192" width="28" height="6" rx="3" fill="#39ff14" opacity="0.7"/>
-  <text x="252" y="218" fill="#3a6a3c" font-family="monospace" font-size="9">Score: 87</text>
-  <!-- Plant card 2 -->
-  <rect x="395" y="110" width="140" height="120" rx="6" fill="#0f1f11" stroke="#1e3320" stroke-width="1"/>
-  <rect x="395" y="110" width="140" height="60" rx="6" fill="#1a2010"/>
-  <rect x="395" y="148" width="140" height="22" fill="#1a2010"/>
-  <path d="M448 118 Q458 108 468 118 Q465 132 455 135 Q445 132 448 118 Z" fill="#5adf5a" opacity="0.6"/>
-  <path d="M455 118 L455 112" stroke="#5adf5a" stroke-width="1.5" opacity="0.4"/>
-  <path d="M462 125 Q472 118 475 128" stroke="#5adf5a" stroke-width="1" fill="none" opacity="0.4"/>
-  <text x="407" y="185" fill="#c8e8ca" font-family="monospace" font-size="10">Tulsi</text>
-  <rect x="407" y="192" width="40" height="6" rx="3" fill="#39ff14" opacity="0.3"/>
-  <rect x="407" y="192" width="36" height="6" rx="3" fill="#39ff14" opacity="0.7"/>
-  <text x="407" y="218" fill="#3a6a3c" font-family="monospace" font-size="9">Score: 94</text>
-  <!-- Reminders panel -->
-  <rect x="240" y="246" width="295" height="130" rx="6" fill="#0f1f11" stroke="#1e3320" stroke-width="1"/>
-  <text x="254" y="266" fill="#39ff14" font-family="monospace" font-size="10" opacity="0.8">CARE REMINDERS</text>
-  <rect x="254" y="274" width="8" height="8" rx="2" fill="#f59e0b" opacity="0.8"/>
-  <text x="268" y="282" fill="#aaaaaa" font-family="monospace" font-size="9">Water Monstera — Overdue</text>
-  <rect x="254" y="290" width="8" height="8" rx="2" fill="#39ff14" opacity="0.6"/>
-  <text x="268" y="298" fill="#aaaaaa" font-family="monospace" font-size="9">Fertilise Tulsi — Due Today</text>
-  <rect x="254" y="306" width="8" height="8" rx="2" fill="#3a6a9c" opacity="0.6"/>
-  <text x="268" y="314" fill="#aaaaaa" font-family="monospace" font-size="9">Prune Aloe — In 3 days</text>
-  <rect x="254" y="322" width="8" height="8" rx="2" fill="#3a6a9c" opacity="0.6"/>
-  <text x="268" y="330" fill="#aaaaaa" font-family="monospace" font-size="9">Water Peace Lily — In 5 days</text>
-  <!-- AI badge -->
-  <rect x="554" y="246" width="150" height="130" rx="6" fill="#0f1a10" stroke="#1e3320" stroke-width="1"/>
-  <text x="568" y="268" fill="#39ff14" font-family="monospace" font-size="10" opacity="0.8">AI ASSISTANT</text>
-  <rect x="562" y="276" width="130" height="36" rx="4" fill="#152218"/>
-  <text x="572" y="292" fill="#888888" font-family="monospace" font-size="8">What's wrong with my</text>
-  <text x="572" y="304" fill="#888888" font-family="monospace" font-size="8">Monstera leaves?</text>
-  <rect x="562" y="318" width="130" height="44" rx="4" fill="#0d2010"/>
-  <text x="572" y="332" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.9">Gemini AI: Yellow leaves</text>
-  <text x="572" y="344" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.9">may indicate overwatering.</text>
-  <text x="572" y="356" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.9">Check soil moisture first.</text>
-  <!-- Label -->
-  <text x="400" y="420" fill="#39ff14" font-family="monospace" font-size="13" text-anchor="middle" opacity="0.6">PlantCare AI — SproutCare</text>
+  <rect x="65" y="87" width="136" height="314" fill="#0C1322"/>
+  <line x1="201" y1="87" x2="201" y2="401" stroke="#1E2D42" stroke-width="1"/>
+  <rect x="79" y="106" width="108" height="30" rx="6" fill="#B7F34A" fill-opacity="0.12" stroke="#B7F34A" stroke-opacity="0.35"/>
+  <text x="92" y="125" fill="#B7F34A" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">My Plants</text>
+  <text x="92" y="158" fill="#8FA3BA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">AI Diagnose</text>
+  <text x="92" y="188" fill="#8FA3BA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Care Calendar</text>
+  <text x="92" y="218" fill="#8FA3BA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Vacation Mode</text>
+
+  <!-- Plant Profile Cards -->
+  <rect x="222" y="106" width="154" height="128" rx="10" fill="#131F30" stroke="#1E2D42"/>
+  <rect x="234" y="118" width="130" height="54" rx="7" fill="#0B1424"/>
+  <path d="M294 134 C306 124, 318 134, 308 150 C298 156, 288 148, 294 134 Z" fill="#B7F34A" opacity="0.85"/>
+  <path d="M300 148 L300 162" stroke="#B7F34A" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="236" y="191" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">Monstera Deliciosa</text>
+  <rect x="236" y="201" width="126" height="5" rx="2.5" fill="#1E2D42"/>
+  <rect x="236" y="201" width="108" height="5" rx="2.5" fill="#B7F34A"/>
+  <text x="236" y="222" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="9.5">Health 87% · Water in 1d</text>
+
+  <rect x="390" y="106" width="154" height="128" rx="10" fill="#131F30" stroke="#1E2D42"/>
+  <rect x="402" y="118" width="130" height="54" rx="7" fill="#0B1424"/>
+  <path d="M462 132 C472 124, 482 136, 470 150 C460 154, 454 144, 462 132 Z" fill="#62D9E8" opacity="0.85"/>
+  <path d="M467 148 L467 162" stroke="#62D9E8" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="404" y="191" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">Holy Basil (Tulsi)</text>
+  <rect x="404" y="201" width="126" height="5" rx="2.5" fill="#1E2D42"/>
+  <rect x="404" y="201" width="118" height="5" rx="2.5" fill="#62D9E8"/>
+  <text x="404" y="222" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="9.5">Health 94% · Thriving</text>
+
+  <!-- Gemini AI Diagnosis Panel -->
+  <rect x="558" y="106" width="158" height="276" rx="10" fill="#131F30" stroke="#22344D"/>
+  <text x="572" y="128" fill="#62D9E8" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">GEMINI VISION</text>
+  <rect x="572" y="140" width="130" height="58" rx="7" fill="#0C1524" stroke="#1E2D42"/>
+  <text x="582" y="159" fill="#C8D4E0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">Yellowing on lower</text>
+  <text x="582" y="173" fill="#C8D4E0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">Monstera leaf edge</text>
+  <text x="582" y="188" fill="#62D9E8" font-family="ui-monospace, monospace" font-size="8.5">Photo analysed</text>
+
+  <rect x="572" y="208" width="130" height="158" rx="7" fill="#B7F34A" fill-opacity="0.06" stroke="#B7F34A" stroke-opacity="0.24"/>
+  <text x="582" y="228" fill="#B7F34A" font-family="ui-monospace, monospace" font-size="9" font-weight="600">CARE PLAN</text>
+  <text x="582" y="248" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">1. Pause watering 4d</text>
+  <text x="582" y="268" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">2. Check pot drainage</text>
+  <text x="582" y="288" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">3. Bright indirect light</text>
+  <line x1="582" y1="308" x2="692" y2="308" stroke="#1E2D42"/>
+  <text x="582" y="328" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="8.5">Next reminder:</text>
+  <text x="582" y="344" fill="#B7F34A" font-family="ui-monospace, monospace" font-size="9.5">Soil check · Thu</text>
+
+  <!-- Care Schedule Panel -->
+  <rect x="222" y="248" width="322" height="134" rx="10" fill="#131F30" stroke="#1E2D42"/>
+  <text x="238" y="272" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Upcoming Care Routine</text>
+  <line x1="238" y1="284" x2="528" y2="284" stroke="#1E2D42"/>
+  <rect x="238" y="296" width="6" height="18" rx="3" fill="#B7F34A"/>
+  <text x="254" y="309" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Fertilise Holy Basil</text>
+  <text x="476" y="309" fill="#B7F34A" font-family="ui-monospace, monospace" font-size="9.5">Today</text>
+
+  <rect x="238" y="324" width="6" height="18" rx="3" fill="#62D9E8"/>
+  <text x="254" y="337" fill="#C8D4E0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Prune Aloe Vera</text>
+  <text x="466" y="337" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="9.5">In 3 days</text>
+
+  <rect x="238" y="352" width="6" height="18" rx="3" fill="#2A3F5C"/>
+  <text x="254" y="365" fill="#C8D4E0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Mist Peace Lily</text>
+  <text x="466" y="365" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="9.5">In 5 days</text>
 </svg>

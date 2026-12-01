@@ -1,283 +1,395 @@
-import { useState } from 'react'
-import { Github, ExternalLink, Zap, Clock } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Github, ExternalLink, ArrowUpRight, X, Check } from 'lucide-react'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 import SectionHeader from './SectionHeader'
 import { projects, type Project, type ProjectCategory } from '../data/portfolio'
 
 const FILTERS: { label: string; value: 'All' | ProjectCategory }[] = [
-  { label: 'All',        value: 'All'        },
-  { label: 'Full-Stack', value: 'Full-Stack'  },
-  { label: 'AI',         value: 'AI'          },
-  { label: 'Web',        value: 'Web'         },
+  { label: 'All',        value: 'All' },
+  { label: 'Full-Stack', value: 'Full-Stack' },
+  { label: 'AI',         value: 'AI' },
+  { label: 'Web',        value: 'Web' },
 ]
 
-function StatusBadge({ status }: { status: Project['status'] }) {
-  const isHackathon = status === 'Hackathon Project'
-  return (
-    <span
-      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-wide border"
-      style={
-        isHackathon
-          ? { background: 'rgba(245,166,35,0.12)', color: 'var(--amber)', borderColor: 'rgba(245,166,35,0.25)' }
-          : { background: 'var(--accent-dim2)', color: 'var(--accent-2)', borderColor: 'rgba(98,217,232,0.25)' }
-      }
-    >
-      {isHackathon ? <Zap size={9} /> : <Clock size={9} />}
-      {status}
-    </span>
-  )
-}
+function ProjectModal({
+  project,
+  onClose,
+}: {
+  project: Project
+  onClose: () => void
+}) {
+  const [imgFailed, setImgFailed] = useState(false)
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.06 })
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [onClose])
 
   return (
     <div
-      ref={ref}
-      className="card-hover group overflow-hidden rounded-xl"
-      style={{
-        border: '1px solid var(--border)',
-        background: 'var(--surface)',
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translateY(0)' : 'translateY(28px)',
-        transitionDelay: `${index * 90}ms`,
-        transition: `opacity 0.6s ease ${index * 90}ms, transform 0.6s cubic-bezier(0.16,1,0.3,1) ${index * 90}ms`,
-      }}
-      onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(183,243,74,0.3)')}
-      onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--border)')}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={`modal-title-${project.id}`}
+      onClick={onClose}
     >
-      {/* Cover image */}
-      <div className="relative h-48 overflow-hidden shimmer-hover" style={{ background: 'var(--bg-3)' }}>
-        <img
-          src={project.coverImage}
-          alt={project.imageAlt}
-          className="w-full h-full object-cover"
-          loading="lazy"
-          style={{ transition: 'transform 0.6s cubic-bezier(0.16,1,0.3,1)' }}
-          onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.04)')}
-          onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
-        />
-
-        {/* Gradient bottom fade */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none"
-          style={{ background: 'linear-gradient(to top, var(--surface), transparent)' }}
-        />
-
-        {/* Number watermark */}
-        <div
-          className="absolute top-3 left-4 font-mono font-bold leading-none select-none"
-          style={{
-            fontSize: '3rem',
-            color: 'var(--accent)',
-            opacity: 0.1,
-            transition: 'opacity 0.3s',
-          }}
-          onMouseEnter={e => ((e.currentTarget as HTMLElement).style.opacity = '0.2')}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.opacity = '0.1')}
-        >
-          {project.number}
-        </div>
-
-        {/* Status badge */}
-        <div className="absolute top-3 right-3">
-          <StatusBadge status={project.status} />
-        </div>
-
-        {/* Hackathon label */}
-        {project.hackathonEvent && (
-          <div
-            className="absolute bottom-3 left-3 px-2 py-0.5 text-[9px] font-mono rounded-md"
-            style={{
-              background: 'rgba(8,13,24,0.8)',
-              color: 'var(--accent)',
-              border: '1px solid rgba(183,243,74,0.2)',
-              backdropFilter: 'blur(4px)',
-            }}
-          >
-            {project.hackathonEvent}
-          </div>
-        )}
-      </div>
-
-      {/* Content */}
-      <div className="p-5">
-        {/* Meta row */}
-        <div className="flex items-center gap-2 mb-2">
-          <span className="text-[10px] font-mono" style={{ color: 'var(--text-4)' }}>{project.number}</span>
-          <span style={{ color: 'var(--text-4)', fontSize: '10px' }}>·</span>
-          <span className="text-[10px] font-mono" style={{ color: 'var(--text-4)' }}>
-            {project.category.join(' / ')}
-          </span>
-        </div>
-
-        <h3
-          className="font-bold text-base leading-tight mb-2"
-          style={{ fontFamily: "'Space Grotesk', sans-serif", color: 'var(--text)' }}
-        >
-          {project.title}
-        </h3>
-
-        <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--text-3)' }}>
-          {project.description}
-        </p>
-
-        {/* Tech tags */}
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {project.technologies.map(tech => (
-            <span
-              key={tech}
-              className="px-2 py-0.5 text-[10px] font-mono rounded-md border"
-              style={{
-                background: 'var(--bg-2)',
-                color: 'var(--text-4)',
-                borderColor: 'var(--border)',
-                transition: 'border-color 0.2s, color 0.2s',
-              }}
-              onMouseEnter={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.borderColor = 'rgba(183,243,74,0.3)'
-                el.style.color = 'var(--accent)'
-              }}
-              onMouseLeave={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.borderColor = 'var(--border)'
-                el.style.color = 'var(--text-4)'
-              }}
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        {/* Action buttons */}
-        <div
-          className="flex gap-2 pt-3"
-          style={{ borderTop: '1px solid var(--border)' }}
-        >
-          {project.repoUrl ? (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border"
-              style={{ borderColor: 'var(--border-2)', color: 'var(--text-3)', transition: 'all 0.2s' }}
-              onMouseEnter={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.borderColor = 'var(--accent)'
-                el.style.color = 'var(--accent)'
-                el.style.background = 'var(--accent-dim)'
-              }}
-              onMouseLeave={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.borderColor = 'var(--border-2)'
-                el.style.color = 'var(--text-3)'
-                el.style.background = 'transparent'
-              }}
-            >
-              <Github size={12} />
-              Repository
-            </a>
+      <div
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] shadow-[0_32px_80px_-16px_var(--shadow)]"
+        onClick={e => e.stopPropagation()}
+      >
+        {/* Top Visual Banner */}
+        <div className="relative aspect-[16/9] w-full bg-[var(--bg-2)] border-b border-[var(--border)] overflow-hidden">
+          {!imgFailed ? (
+            <img
+              src={project.coverImage}
+              alt={project.imageAlt}
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+              className="w-full h-full object-cover"
+            />
           ) : (
-            <span
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border cursor-not-allowed"
-              style={{ borderColor: 'var(--border)', color: 'var(--text-4)' }}
-            >
-              <Github size={12} />
-              Repository
-            </span>
+            <div className="w-full h-full flex items-center justify-center p-6 bg-[var(--bg-2)]">
+              <span className="font-display text-2xl font-bold text-[var(--text)]">
+                {project.title}
+              </span>
+            </div>
           )}
 
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border"
-              style={{ borderColor: 'var(--border-2)', color: 'var(--text-3)', transition: 'all 0.2s' }}
-              onMouseEnter={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.borderColor = 'var(--accent-2)'
-                el.style.color = 'var(--accent-2)'
-                el.style.background = 'var(--accent-dim2)'
-              }}
-              onMouseLeave={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.borderColor = 'var(--border-2)'
-                el.style.color = 'var(--text-3)'
-                el.style.background = 'transparent'
-              }}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close project details"
+            className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-[#080D18]/85 text-[#F4F7FA] border border-white/15 hover:border-[#B7F34A] hover:text-[#B7F34A] inline-flex items-center justify-center transition-colors duration-150 cursor-pointer"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="p-6 sm:p-8 space-y-7">
+          <div>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono-tech text-xs text-[var(--text-3)] mb-2">
+              <span className="text-[var(--accent)]">{project.number}</span>
+              <span aria-hidden="true">·</span>
+              <span>{project.category.join(' / ')}</span>
+              <span aria-hidden="true">·</span>
+              <span
+                className={
+                  project.status === 'Hackathon Project'
+                    ? 'text-[var(--accent-2)]'
+                    : 'text-[var(--text-2)]'
+                }
+              >
+                {project.status}
+              </span>
+            </div>
+
+            <h3
+              id={`modal-title-${project.id}`}
+              className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[var(--text)]"
             >
-              <ExternalLink size={12} />
-              Live Demo
-            </a>
-          )}
+              {project.title}
+            </h3>
+
+            {project.hackathonEvent && (
+              <p className="mt-2 font-mono-tech text-xs text-[var(--accent-2)]">
+                {project.hackathonEvent}
+              </p>
+            )}
+
+            <p className="mt-4 text-[15px] leading-[1.72] text-[var(--text-2)]">
+              {project.description}
+            </p>
+          </div>
+
+          {/* Challenge & Outcome */}
+          <div className="grid sm:grid-cols-2 gap-6 pt-6 border-t border-[var(--border)]">
+            <div>
+              <h4 className="font-mono-tech text-xs text-[var(--text-4)] mb-2">
+                Challenge
+              </h4>
+              <p className="text-sm leading-[1.7] text-[var(--text-3)]">
+                {project.challenge}
+              </p>
+            </div>
+            <div>
+              <h4 className="font-mono-tech text-xs text-[var(--accent)] mb-2">
+                Outcome
+              </h4>
+              <p className="text-sm leading-[1.7] text-[var(--text-3)]">
+                {project.outcome}
+              </p>
+            </div>
+          </div>
+
+          {/* Features */}
+          <div className="pt-6 border-t border-[var(--border)]">
+            <h4 className="font-mono-tech text-xs text-[var(--text-4)] mb-4">
+              Key Capabilities
+            </h4>
+            <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
+              {project.features.map(feature => (
+                <li
+                  key={feature}
+                  className="flex items-start gap-2.5 text-sm text-[var(--text-2)] leading-snug"
+                >
+                  <Check
+                    size={15}
+                    className="text-[var(--accent)] shrink-0 mt-0.5"
+                  />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Stack & Links */}
+          <div className="pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <div className="font-mono-tech text-xs text-[var(--text-4)] mb-1.5">
+                Stack
+              </div>
+              <p className="font-mono-tech text-xs text-[var(--text-2)] leading-relaxed">
+                {project.technologies.join(' · ')}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] text-sm font-semibold rounded-xl btn-primary whitespace-nowrap"
+                >
+                  <Github size={15} />
+                  View Repository
+                </a>
+              )}
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] text-sm font-semibold rounded-xl btn-secondary-cyan whitespace-nowrap"
+                >
+                  <ExternalLink size={15} />
+                  Live Demo
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </div>
   )
 }
 
-export default function Projects() {
-  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>()
-  const [activeFilter, setActiveFilter] = useState<'All' | ProjectCategory>('All')
-
-  const filtered = activeFilter === 'All'
-    ? projects
-    : projects.filter(p => p.category.includes(activeFilter))
+function ProjectCard({
+  project,
+  onSelect,
+}: {
+  project: Project
+  onSelect: (project: Project) => void
+}) {
+  const [imgFailed, setImgFailed] = useState(false)
+  const isHackathon = project.status === 'Hackathon Project'
 
   return (
-    <section id="projects" className="py-28">
-      <div className="max-w-6xl mx-auto px-6">
-        <SectionHeader
-          index="02 — Projects"
-          title="Featured Work"
-          subtitle="Projects built to solve real problems and explore new technologies."
-        />
-
-        {/* Filter bar */}
+    <article className="surface-card surface-card-interactive group rounded-2xl overflow-hidden flex flex-col">
+      {/* Cover Visual */}
+      <button
+        type="button"
+        onClick={() => onSelect(project)}
+        aria-label={`Inspect ${project.title} details`}
+        className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-2)] border-b border-[var(--border)] text-left cursor-pointer focus-visible:outline-offset-[-2px]"
+      >
+        {!imgFailed ? (
+          <img
+            src={project.coverImage}
+            alt={project.imageAlt}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-[var(--bg-2)] text-center">
+            <span className="font-mono-tech text-xs text-[var(--accent)] mb-1">
+              {project.number}
+            </span>
+            <span className="font-display text-lg font-bold text-[var(--text)]">
+              {project.title}
+            </span>
+          </div>
+        )}
         <div
-          ref={ref}
-          className="flex flex-wrap gap-2 mb-10"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible ? 'translateY(0)' : 'translateY(16px)',
-            transition: 'opacity 0.5s ease, transform 0.5s ease',
-          }}
-        >
-          {FILTERS.map(({ label, value }) => (
-            <button
-              key={value}
-              onClick={() => setActiveFilter(value)}
-              className="px-4 py-1.5 text-xs font-mono rounded-lg border cursor-pointer"
-              style={{
-                transition: 'all 0.2s cubic-bezier(0.34,1.56,0.64,1)',
-                ...(activeFilter === value
-                  ? {
-                      background: 'var(--accent)',
-                      color: 'var(--accent-dark)',
-                      borderColor: 'var(--accent)',
-                      boxShadow: '0 2px 12px var(--accent-glow)',
-                    }
-                  : {
-                      background: 'transparent',
-                      color: 'var(--text-3)',
-                      borderColor: 'var(--border-2)',
-                    }
-                ),
-              }}
-            >
-              {label}
-            </button>
-          ))}
+          className="absolute inset-x-0 bottom-0 h-14 project-scrim pointer-events-none"
+          aria-hidden="true"
+        />
+      </button>
+
+      {/* Card Content */}
+      <div className="p-6 sm:p-7 flex flex-col flex-1">
+        {/* Clean Unboxed Metadata Line */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono-tech text-xs text-[var(--text-4)] mb-2.5">
+          <span className="text-[var(--accent)]">{project.number}</span>
+          <span aria-hidden="true">·</span>
+          <span>{project.category.join(' / ')}</span>
+          <span aria-hidden="true">·</span>
+          <span className={isHackathon ? 'text-[var(--accent-2)]' : 'text-[var(--text-3)]'}>
+            {project.status}
+          </span>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-6">
-          {filtered.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
+        <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[var(--text)] mb-2.5 group-hover:text-[var(--accent)] transition-colors duration-150">
+          <button
+            type="button"
+            onClick={() => onSelect(project)}
+            className="text-left cursor-pointer"
+          >
+            {project.title}
+          </button>
+        </h3>
+
+        <p className="text-sm leading-[1.7] text-[var(--text-3)] mb-4">
+          {project.description}
+        </p>
+
+        {project.hackathonEvent && (
+          <p className="font-mono-tech text-xs text-[var(--accent-2)] mb-4">
+            {project.hackathonEvent}
+          </p>
+        )}
+
+        {/* Unboxed Tech Stack Line */}
+        <p className="font-mono-tech text-xs text-[var(--text-4)] leading-relaxed mb-6">
+          {project.technologies.join(' · ')}
+        </p>
+
+        {/* Action Row */}
+        <div className="mt-auto pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => onSelect(project)}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer whitespace-nowrap py-1"
+          >
+            Case Study
+            <ArrowUpRight size={15} />
+          </button>
+
+          <div className="flex items-center gap-2">
+            {project.repoUrl ? (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] text-xs font-semibold rounded-lg btn-secondary whitespace-nowrap"
+              >
+                <Github size={13} />
+                Repository
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[var(--text-4)]">
+                <Github size={13} />
+                Repository
+              </span>
+            )}
+
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] text-xs font-semibold rounded-lg btn-secondary-cyan whitespace-nowrap"
+              >
+                <ExternalLink size={13} />
+                Live Demo
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+export default function Projects() {
+  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.08 })
+  const [activeFilter, setActiveFilter] = useState<'All' | ProjectCategory>('All')
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+
+  const filtered =
+    activeFilter === 'All'
+      ? projects
+      : projects.filter(p => p.category.includes(activeFilter))
+
+  const filterControls = (
+    <div
+      role="group"
+      aria-label="Filter projects by category"
+      className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--surface)] border border-[var(--border)]"
+    >
+      {FILTERS.map(({ label, value }) => {
+        const active = activeFilter === value
+        return (
+          <button
+            key={value}
+            type="button"
+            onClick={() => setActiveFilter(value)}
+            aria-pressed={active}
+            className={`px-3.5 py-2 min-h-[36px] text-xs font-semibold rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+              active
+                ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                : 'text-[var(--text-3)] hover:text-[var(--text)]'
+            }`}
+          >
+            {label}
+          </button>
+        )
+      })}
+    </div>
+  )
+
+  return (
+    <section id="projects" className="py-24 lg:py-32 border-t border-[var(--border)]">
+      <div className="max-w-6xl mx-auto px-6">
+        <SectionHeader
+          index="03. Projects"
+          title="Featured Work"
+          subtitle="Projects built to solve real problems and explore new technologies."
+          action={filterControls}
+        />
+
+        <div
+          ref={ref}
+          data-visible={isVisible}
+          className="reveal-block grid md:grid-cols-2 gap-7"
+        >
+          {filtered.map(project => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onSelect={setSelectedProject}
+            />
           ))}
         </div>
       </div>
+
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   )
 }

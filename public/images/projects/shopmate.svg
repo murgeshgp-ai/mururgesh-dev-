@@ -1,74 +1,94 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
-  <rect width="800" height="450" fill="#0a0c0a"/>
-  <pattern id="g" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#141814" stroke-width="1"/>
-  </pattern>
-  <rect width="800" height="450" fill="url(#g)"/>
-  <ellipse cx="400" cy="225" rx="280" ry="160" fill="rgba(57,255,20,0.03)"/>
-  <!-- Dashboard frame -->
-  <rect x="80" y="60" width="640" height="330" rx="8" fill="#0c100c" stroke="#181e18" stroke-width="1.5"/>
-  <rect x="80" y="60" width="640" height="40" rx="8" fill="#101410"/>
-  <rect x="80" y="88" width="640" height="12" fill="#101410"/>
-  <circle cx="108" cy="80" r="6" fill="#181e18"/>
-  <circle cx="128" cy="80" r="6" fill="#181e18"/>
-  <circle cx="148" cy="80" r="6" fill="#39ff14" fill-opacity="0.5"/>
-  <text x="200" y="85" fill="#39ff14" font-family="monospace" font-size="12" opacity="0.8">ShopMate AI — Business Assistant</text>
+  <defs>
+    <linearGradient id="bg-sm" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080D18"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <radialGradient id="glow-sm" cx="76%" cy="72%" r="55%">
+      <stop offset="0%" stop-color="#B7F34A" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#62D9E8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#080D18" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-sm" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E2D42" stroke-width="0.75" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg-sm)"/>
+  <rect width="800" height="450" fill="url(#grid-sm)"/>
+  <rect width="800" height="450" fill="url(#glow-sm)"/>
+
+  <!-- Window Shell -->
+  <rect x="64" y="48" width="672" height="354" rx="14" fill="#101827" stroke="#22344D" stroke-width="1.25"/>
+  <path d="M64 62C64 54.268 70.268 48 78 48H722C729.732 48 736 54.268 736 62V86H64V62Z" fill="#131F30"/>
+  <line x1="64" y1="86" x2="736" y2="86" stroke="#1E2D42" stroke-width="1"/>
+  <circle cx="90" cy="67" r="4.5" fill="#2A3F5C"/>
+  <circle cx="106" cy="67" r="4.5" fill="#2A3F5C"/>
+  <circle cx="122" cy="67" r="4.5" fill="#B7F34A" opacity="0.85"/>
+  <text x="148" y="71" fill="#F4F7FA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" opacity="0.85">ShopMate AI · Retail Inventory &amp; Advisory</text>
+
   <!-- Sidebar -->
-  <rect x="80" y="100" width="130" height="290" fill="#0a0e0a"/>
-  <rect x="92" y="118" width="106" height="30" rx="4" fill="#1a2e1a"/>
-  <text x="104" y="138" fill="#39ff14" font-family="monospace" font-size="10">Dashboard</text>
-  <text x="104" y="168" fill="#3a5a3a" font-family="monospace" font-size="10">Inventory</text>
-  <text x="104" y="196" fill="#3a5a3a" font-family="monospace" font-size="10">Sales</text>
-  <text x="104" y="224" fill="#3a5a3a" font-family="monospace" font-size="10">Suppliers</text>
-  <text x="104" y="252" fill="#3a5a3a" font-family="monospace" font-size="10">AI Advisor</text>
-  <!-- Stat cards -->
-  <rect x="225" y="108" width="120" height="68" rx="5" fill="#0e140e" stroke="#182018" stroke-width="1"/>
-  <text x="238" y="126" fill="#666" font-family="monospace" font-size="8">Total Products</text>
-  <text x="238" y="150" fill="#39ff14" font-family="monospace" font-size="22" font-weight="bold">247</text>
-  <text x="238" y="166" fill="#3a5a3a" font-family="monospace" font-size="8">+12 this week</text>
-  <rect x="358" y="108" width="120" height="68" rx="5" fill="#0e140e" stroke="#182018" stroke-width="1"/>
-  <text x="371" y="126" fill="#666" font-family="monospace" font-size="8">Low Stock Alerts</text>
-  <text x="371" y="150" fill="#f59e0b" font-family="monospace" font-size="22" font-weight="bold">8</text>
-  <text x="371" y="166" fill="#5a4a2a" font-family="monospace" font-size="8">Needs reorder</text>
-  <rect x="491" y="108" width="120" height="68" rx="5" fill="#0e140e" stroke="#182018" stroke-width="1"/>
-  <text x="504" y="126" fill="#666" font-family="monospace" font-size="8">Today's Sales</text>
-  <text x="504" y="150" fill="#39ff14" font-family="monospace" font-size="22" font-weight="bold">₹4,280</text>
-  <text x="504" y="166" fill="#3a5a3a" font-family="monospace" font-size="8">+18% vs yesterday</text>
-  <!-- Inventory table -->
-  <rect x="225" y="190" width="270" height="175" rx="5" fill="#0e140e" stroke="#182018" stroke-width="1"/>
-  <text x="238" y="210" fill="#39ff14" font-family="monospace" font-size="9" opacity="0.8">INVENTORY</text>
-  <rect x="225" y="216" width="270" height="1" fill="#182018"/>
-  <text x="238" y="232" fill="#444" font-family="monospace" font-size="8">Product</text>
-  <text x="380" y="232" fill="#444" font-family="monospace" font-size="8">Stock</text>
-  <text x="438" y="232" fill="#444" font-family="monospace" font-size="8">Status</text>
-  <rect x="225" y="236" width="270" height="1" fill="#182018"/>
-  <text x="238" y="254" fill="#aaa" font-family="monospace" font-size="9">Rice (5kg bag)</text>
-  <text x="380" y="254" fill="#aaa" font-family="monospace" font-size="9">42</text>
-  <rect x="430" y="244" width="52" height="14" rx="3" fill="rgba(57,255,20,0.1)"/>
-  <text x="440" y="255" fill="#39ff14" font-family="monospace" font-size="8">OK</text>
-  <text x="238" y="274" fill="#aaa" font-family="monospace" font-size="9">Cooking Oil (1L)</text>
-  <text x="380" y="274" fill="#aaa" font-family="monospace" font-size="9">3</text>
-  <rect x="430" y="264" width="52" height="14" rx="3" fill="rgba(245,158,11,0.1)"/>
-  <text x="435" y="275" fill="#f59e0b" font-family="monospace" font-size="8">LOW</text>
-  <text x="238" y="294" fill="#aaa" font-family="monospace" font-size="9">Sugar (1kg)</text>
-  <text x="380" y="294" fill="#aaa" font-family="monospace" font-size="9">28</text>
-  <rect x="430" y="284" width="52" height="14" rx="3" fill="rgba(57,255,20,0.1)"/>
-  <text x="440" y="295" fill="#39ff14" font-family="monospace" font-size="8">OK</text>
-  <text x="238" y="314" fill="#aaa" font-family="monospace" font-size="9">Detergent 500g</text>
-  <text x="380" y="314" fill="#aaa" font-family="monospace" font-size="9">1</text>
-  <rect x="430" y="304" width="52" height="14" rx="3" fill="rgba(239,68,68,0.1)"/>
-  <text x="432" y="315" fill="#ef4444" font-family="monospace" font-size="8">CRIT</text>
-  <!-- AI advisor -->
-  <rect x="508" y="190" width="212" height="175" rx="5" fill="#0a100a" stroke="#182018" stroke-width="1"/>
-  <text x="522" y="210" fill="#39ff14" font-family="monospace" font-size="9" opacity="0.8">GEMINI AI ADVISOR</text>
-  <rect x="518" y="218" width="192" height="52" rx="4" fill="#0e140e"/>
-  <text x="528" y="234" fill="#666" font-family="monospace" font-size="8">What should I reorder</text>
-  <text x="528" y="246" fill="#666" font-family="monospace" font-size="8">before the weekend?</text>
-  <rect x="518" y="276" width="192" height="76" rx="4" fill="#0d1a0d"/>
-  <text x="528" y="292" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.9">Reorder: Cooking Oil (critical),</text>
-  <text x="528" y="304" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.9">Detergent (low). Sales data</text>
-  <text x="528" y="316" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.9">suggests ×2 demand on</text>
-  <text x="528" y="328" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.9">weekends. Order 20+ units.</text>
-  <text x="528" y="344" fill="#3a5a3a" font-family="monospace" font-size="7">Powered by Google Gemini API</text>
-  <text x="400" y="420" fill="#39ff14" font-family="monospace" font-size="13" text-anchor="middle" opacity="0.6">ShopMate AI — Business &amp; Inventory Assistant</text>
+  <rect x="65" y="87" width="124" height="314" fill="#0C1322"/>
+  <line x1="189" y1="87" x2="189" y2="401" stroke="#1E2D42" stroke-width="1"/>
+  <rect x="78" y="106" width="98" height="28" rx="6" fill="#B7F34A" fill-opacity="0.12" stroke="#B7F34A" stroke-opacity="0.35"/>
+  <text x="90" y="124" fill="#B7F34A" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="600">Overview</text>
+  <text x="90" y="156" fill="#8FA3BA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Inventory</text>
+  <text x="90" y="184" fill="#8FA3BA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Sales Log</text>
+  <text x="90" y="212" fill="#8FA3BA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Suppliers</text>
+  <text x="90" y="240" fill="#62D9E8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">AI Advisor</text>
+
+  <!-- KPI Row -->
+  <rect x="208" y="106" width="158" height="68" rx="9" fill="#131F30" stroke="#1E2D42"/>
+  <text x="222" y="126" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="8.5">ACTIVE SKUS</text>
+  <text x="222" y="156" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">247</text>
+  <text x="278" y="154" fill="#B7F34A" font-family="ui-monospace, monospace" font-size="9">+12 wk</text>
+
+  <rect x="380" y="106" width="158" height="68" rx="9" fill="#131F30" stroke="#1E2D42"/>
+  <text x="394" y="126" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="8.5">LOW STOCK</text>
+  <text x="394" y="156" fill="#F5A623" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">8</text>
+  <text x="420" y="154" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="9">items</text>
+
+  <rect x="552" y="106" width="164" height="68" rx="9" fill="#131F30" stroke="#1E2D42"/>
+  <text x="566" y="126" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="8.5">TODAY SALES</text>
+  <text x="566" y="156" fill="#62D9E8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">₹4,280</text>
+
+  <!-- Inventory Table -->
+  <rect x="208" y="190" width="288" height="192" rx="10" fill="#131F30" stroke="#1E2D42"/>
+  <text x="224" y="214" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">Stock Tracker</text>
+  <line x1="208" y1="226" x2="496" y2="226" stroke="#1E2D42"/>
+  <text x="224" y="246" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="8.5">ITEM</text>
+  <text x="394" y="246" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="8.5">QTY</text>
+  <text x="444" y="246" fill="#8FA3BA" font-family="ui-monospace, monospace" font-size="8.5">STATE</text>
+
+  <text x="224" y="274" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Rice (5kg bag)</text>
+  <text x="394" y="274" fill="#C8D4E0" font-family="ui-monospace, monospace" font-size="10">42</text>
+  <text x="444" y="274" fill="#B7F34A" font-family="ui-monospace, monospace" font-size="9.5">Healthy</text>
+
+  <line x1="224" y1="286" x2="480" y2="286" stroke="#1E2D42" opacity="0.6"/>
+  <text x="224" y="308" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Cooking Oil (1L)</text>
+  <text x="394" y="308" fill="#C8D4E0" font-family="ui-monospace, monospace" font-size="10">3</text>
+  <text x="444" y="308" fill="#F5A623" font-family="ui-monospace, monospace" font-size="9.5">Reorder</text>
+
+  <line x1="224" y1="320" x2="480" y2="320" stroke="#1E2D42" opacity="0.6"/>
+  <text x="224" y="342" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Sugar (1kg)</text>
+  <text x="394" y="342" fill="#C8D4E0" font-family="ui-monospace, monospace" font-size="10">28</text>
+  <text x="444" y="342" fill="#B7F34A" font-family="ui-monospace, monospace" font-size="9.5">Healthy</text>
+
+  <line x1="224" y1="354" x2="480" y2="354" stroke="#1E2D42" opacity="0.6"/>
+  <text x="224" y="372" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Detergent (500g)</text>
+  <text x="394" y="372" fill="#C8D4E0" font-family="ui-monospace, monospace" font-size="10">1</text>
+  <text x="444" y="372" fill="#F5A623" font-family="ui-monospace, monospace" font-size="9.5">Low</text>
+
+  <!-- Gemini Business Advisor -->
+  <rect x="510" y="190" width="206" height="192" rx="10" fill="#131F30" stroke="#22344D"/>
+  <text x="526" y="214" fill="#62D9E8" font-family="ui-monospace, monospace" font-size="9" font-weight="600">GEMINI ADVISOR</text>
+  <rect x="524" y="226" width="178" height="44" rx="7" fill="#0B1322" stroke="#1E2D42"/>
+  <text x="534" y="244" fill="#C8D4E0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">What should I restock</text>
+  <text x="534" y="259" fill="#C8D4E0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">before the weekend?</text>
+
+  <rect x="524" y="280" width="178" height="88" rx="7" fill="#B7F34A" fill-opacity="0.06" stroke="#B7F34A" stroke-opacity="0.24"/>
+  <text x="534" y="299" fill="#B7F34A" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">RECOMMENDATION</text>
+  <text x="534" y="318" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">Prioritise Cooking Oil and</text>
+  <text x="534" y="333" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">Detergent. Weekend sales</text>
+  <text x="534" y="348" fill="#F4F7FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">trend +2x on essentials.</text>
 </svg>

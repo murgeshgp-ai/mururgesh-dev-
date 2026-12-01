@@ -1,111 +1,91 @@
-import { Github, Mail, ArrowUp, Heart } from 'lucide-react'
+import { Github, Mail, ArrowUpRight } from 'lucide-react'
 import { personal } from '../data/portfolio'
 
-const SOCIAL = [
-  { icon: Mail,   href: `mailto:${personal.email}`, label: 'Email',  accent: 'var(--accent)' },
-  { icon: Github, href: personal.github, label: 'GitHub', accent: 'var(--accent-2)', external: true },
+const FOOTER_LINKS = [
+  { label: 'About',      id: 'about' },
+  { label: 'Skills',     id: 'skills' },
+  { label: 'Projects',   id: 'projects' },
+  { label: 'Hackathons', id: 'hackathons' },
+  { label: 'Education',  id: 'education' },
+  { label: 'Contact',    id: 'contact' },
 ]
 
 export default function Footer() {
-  return (
-    <footer style={{ borderTop: '1px solid var(--border)', background: 'var(--bg)' }}>
-      {/* Top accent stripe */}
-      <div className="h-px w-full" style={{ background: 'linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent)' }} />
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
-      <div className="max-w-6xl mx-auto px-6 py-10">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          {/* Brand */}
+  return (
+    <footer className="bg-[var(--bg)] border-t border-[var(--border)]">
+      <div className="max-w-6xl mx-auto px-6 py-12">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
+          {/* Identity */}
           <div>
-            <span
-              className="font-bold text-base tracking-tight"
-              style={{ fontFamily: "'Space Grotesk', sans-serif", color: 'var(--text)' }}
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="font-display text-lg font-bold tracking-[-0.03em] text-[var(--text)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
-              <span style={{ color: 'var(--accent)' }}>M</span>urgesh
-              <span style={{ color: 'var(--text-4)', fontSize: '0.75rem', fontFamily: 'monospace', marginLeft: '2px' }}>.dev</span>
-            </span>
-            <p className="text-xs font-mono mt-1" style={{ color: 'var(--text-4)' }}>
-              {personal.title}
+              <span className="text-[var(--accent)]">M</span>urgesh
+              <span className="font-mono-tech text-xs font-medium text-[var(--text-4)] ml-0.5">
+                .dev
+              </span>
+            </button>
+            <p className="mt-1.5 text-xs text-[var(--text-4)]">
+              {personal.title} · {personal.college}
             </p>
           </div>
 
-          {/* Nav */}
-          <nav className="flex gap-5">
-            {['About', 'Projects', 'Contact'].map(item => (
+          {/* Section Navigation */}
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {FOOTER_LINKS.map(({ label, id }) => (
               <button
-                key={item}
-                onClick={() => document.getElementById(item.toLowerCase())?.scrollIntoView({ behavior: 'smooth' })}
-                className="text-xs font-mono cursor-pointer"
-                style={{ color: 'var(--text-4)', transition: 'color 0.2s' }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent)')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-4)')}
+                key={id}
+                type="button"
+                onClick={() => scrollTo(id)}
+                className="text-xs font-medium text-[var(--text-3)] hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer whitespace-nowrap"
               >
-                {item}
+                {label}
               </button>
             ))}
           </nav>
 
-          {/* Social */}
-          <div className="flex items-center gap-1">
-            {SOCIAL.map(({ icon: Icon, href, label, accent, external }) => (
-              <a
-                key={label}
-                href={href}
-                target={external ? '_blank' : undefined}
-                rel={external ? 'noopener noreferrer' : undefined}
-                className="p-2 rounded-lg"
-                aria-label={label}
-                style={{ color: 'var(--text-4)', transition: 'color 0.2s, background 0.2s, transform 0.2s' }}
-                onMouseEnter={e => {
-                  const el = e.currentTarget as HTMLElement
-                  el.style.color = accent
-                  el.style.background = 'var(--accent-dim)'
-                  el.style.transform = 'translateY(-2px)'
-                }}
-                onMouseLeave={e => {
-                  const el = e.currentTarget as HTMLElement
-                  el.style.color = 'var(--text-4)'
-                  el.style.background = 'transparent'
-                  el.style.transform = 'translateY(0)'
-                }}
-              >
-                <Icon size={16} />
-              </a>
-            ))}
-            <div className="w-px h-5 mx-1" style={{ background: 'var(--border)' }} />
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="p-2 rounded-lg cursor-pointer"
-              aria-label="Back to top"
-              style={{ color: 'var(--text-4)', transition: 'color 0.2s, background 0.2s, transform 0.2s' }}
-              onMouseEnter={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.color = 'var(--accent)'
-                el.style.background = 'var(--accent-dim)'
-                el.style.transform = 'translateY(-3px)'
-              }}
-              onMouseLeave={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.color = 'var(--text-4)'
-                el.style.background = 'transparent'
-                el.style.transform = 'translateY(0)'
-              }}
+          {/* Direct Links */}
+          <div className="flex items-center gap-2">
+            <a
+              href={`mailto:${personal.email}`}
+              aria-label="Email Murgesh"
+              className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[var(--text-3)] hover:text-[var(--accent)] hover:bg-[var(--surface)] border border-transparent hover:border-[var(--border)] transition-colors duration-150"
             >
-              <ArrowUp size={16} />
-            </button>
+              <Mail size={16} />
+            </a>
+            <a
+              href={personal.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Murgesh on GitHub"
+              className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[var(--text-3)] hover:text-[var(--accent-2)] hover:bg-[var(--surface)] border border-transparent hover:border-[var(--border)] transition-colors duration-150"
+            >
+              <Github size={16} />
+            </a>
+            <a
+              href={personal.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg btn-secondary whitespace-nowrap"
+            >
+              Resume
+              <ArrowUpRight size={13} />
+            </a>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div
-          className="mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2"
-          style={{ borderTop: '1px solid var(--border)' }}
-        >
-          <p className="text-xs font-mono" style={{ color: 'var(--text-4)' }}>
-            © {new Date().getFullYear()} Murgesh Girish Pasarada · Built with React, Vite &amp; Tailwind CSS
+        {/* Bottom Copyright Row */}
+        <div className="mt-8 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-4)]">
+          <p className="font-mono-tech">
+            © {new Date().getFullYear()} {personal.name}
           </p>
-          <p className="text-xs font-mono flex items-center gap-1" style={{ color: 'var(--text-4)' }}>
-            Made with <Heart size={10} style={{ color: 'var(--accent)', fill: 'currentColor' }} /> in Ranebennur, KA
-          </p>
+          <p>{personal.location}</p>
         </div>
       </div>
     </footer>

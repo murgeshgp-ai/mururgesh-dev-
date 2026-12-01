@@ -1,211 +1,103 @@
 import { useEffect, useState } from 'react'
-import { Github, Mail, ArrowDown, Download, ExternalLink, MapPin } from 'lucide-react'
-import { personal } from '../data/portfolio'
+import { ArrowRight, Download, Github, Mail, MapPin, ArrowDown } from 'lucide-react'
+import { personal, projects, hackathons } from '../data/portfolio'
 import { useReducedMotion } from '../hooks/useReducedMotion'
-
-// Floating decorative code snippets
-const DECOS = [
-  { text: 'const ai = new GeminiAI()', top: '14%', left: '62%' },
-  { text: 'npm run dev',               top: '72%', left: '64%' },
-  { text: '<React.StrictMode>',        top: '32%', left: '58%' },
-  { text: 'git commit -m "feat"',      top: '82%', left: '8%'  },
-  { text: 'export default App',        top: '20%', left: '4%'  },
-]
 
 export default function Hero() {
   const [mounted, setMounted] = useState(false)
+  const [imgError, setImgError] = useState(false)
   const reduced = useReducedMotion()
 
   useEffect(() => {
-    const t = setTimeout(() => setMounted(true), 60)
+    const t = setTimeout(() => setMounted(true), 40)
     return () => clearTimeout(t)
   }, [])
 
-  const vis = (delay: number) => ({
-    opacity: mounted || reduced ? 1 : 0,
-    transform: mounted || reduced ? 'translateY(0)' : 'translateY(20px)',
-    transition: `opacity 0.65s ease ${delay}ms, transform 0.65s cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
-  })
+  const show = mounted || reduced
+
+  const overviewItems = [
+    { label: 'Program', value: 'B.E. Computer Science' },
+    { label: 'Academic Standing', value: `${personal.cgpa} / 10 CGPA`, mono: true },
+    { label: 'Expected Graduation', value: `Class of ${personal.graduation}`, mono: true },
+    {
+      label: 'Portfolio Scope',
+      value: `${projects.length} Projects · ${hackathons.length} Hackathons`,
+      mono: true,
+    },
+  ]
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden dot-grid"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden arch-grid pt-24 pb-12 lg:pt-28 lg:pb-16"
     >
-      {/* Radial ambient glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse 60% 50% at 50% 30%, var(--accent-glow) 0%, transparent 65%)',
-        }}
-      />
+      {/* Subtle Architectural Radial Depth */}
+      <div className="absolute inset-0 hero-radial-primary pointer-events-none" aria-hidden="true" />
+      <div className="absolute inset-0 hero-radial-secondary pointer-events-none" aria-hidden="true" />
 
-      {/* Secondary glow — cyan */}
-      <div
-        className="absolute pointer-events-none"
-        style={{
-          width: '400px',
-          height: '400px',
-          borderRadius: '50%',
-          top: '20%',
-          right: '-5%',
-          background: 'radial-gradient(circle, var(--accent-dim2) 0%, transparent 65%)',
-          filter: 'blur(40px)',
-        }}
-      />
-
-      {/* Floating code decoratives */}
-      {!reduced && DECOS.map((d, i) => (
-        <div
-          key={i}
-          className={`hero-deco ${i % 2 === 0 ? 'animate-float' : 'animate-float-delayed'}`}
-          style={{ top: d.top, left: d.left, opacity: mounted ? 0.14 : 0, transition: `opacity 1s ease ${300 + i * 150}ms` }}
-        >
-          {d.text}
-        </div>
-      ))}
-
-      <div className="max-w-6xl mx-auto px-6 py-28 w-full relative z-10">
-        <div className="grid lg:grid-cols-[1fr_360px] gap-16 items-center">
-
-          {/* ── Left ── */}
-          <div>
-            {/* Status pill */}
-            <div
-              style={{
-                ...vis(0),
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                marginBottom: '28px',
-                padding: '6px 14px',
-                borderRadius: '100px',
-                border: '1px solid var(--border-2)',
-                fontSize: '11px',
-                fontFamily: 'monospace',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: 'var(--text-3)',
-              }}
-            >
-              <span
-                style={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: '50%',
-                  background: 'var(--accent)',
-                  boxShadow: '0 0 6px var(--accent)',
-                  animation: reduced ? 'none' : 'pulse-ring 2.5s ease-in-out infinite',
-                }}
-              />
-              CSE Student &middot; 3rd Semester
+      <div className="max-w-6xl mx-auto px-6 w-full relative z-10">
+        {/* Main 2-Column Split */}
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+          {/* Left Column: Editorial Typography & Actions */}
+          <div
+            className={`lg:col-span-7 transition-[opacity,transform] duration-600 ease-out ${
+              show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+            }`}
+          >
+            {/* Quiet Unboxed Editorial Kicker */}
+            <div className="flex items-center gap-3 mb-6">
+              <span className="h-px w-8 bg-[var(--accent)]" aria-hidden="true" />
+              <p className="font-mono-tech text-xs sm:text-[13px] font-medium text-[var(--text-3)]">
+                {personal.title}
+                <span className="mx-2 text-[var(--text-4)]" aria-hidden="true">·</span>
+                <span className="text-[var(--accent-2)]">{personal.semester}</span>
+              </p>
             </div>
 
-            {/* Name — word-by-word stagger */}
-            <h1
-              className="font-bold leading-[0.95] tracking-tight mb-5"
-              style={{
-                fontFamily: "'Space Grotesk', sans-serif",
-                fontSize: 'clamp(2.8rem, 7vw, 4.5rem)',
-              }}
-            >
-              {['Murgesh', 'Pasarada'].map((word, wi) => (
-                <span
-                  key={word}
-                  className="block"
-                  style={{
-                    color: 'var(--text)',
-                    opacity: mounted || reduced ? 1 : 0,
-                    transform: mounted || reduced ? 'translateY(0)' : 'translateY(28px)',
-                    transition: `opacity 0.65s ease ${100 + wi * 80}ms, transform 0.65s cubic-bezier(0.16,1,0.3,1) ${100 + wi * 80}ms`,
-                  }}
-                >
-                  {word}
-                </span>
-              ))}
+            {/* Display Name */}
+            <h1 className="font-display font-bold tracking-[-0.038em] leading-[1.02] text-[var(--text)] text-[clamp(2.8rem,5.6vw,4.65rem)] mb-5">
+              Murgesh Girish
+              <span className="block text-[var(--text)]">
+                Pasarada
+                <span className="text-[var(--accent)]" aria-hidden="true">.</span>
+              </span>
             </h1>
 
-            {/* Tagline with accent words */}
-            <p
-              style={{
-                ...vis(260),
-                fontFamily: "'Space Grotesk', sans-serif",
-                fontSize: '1.1rem',
-                fontWeight: 600,
-                lineHeight: 1.4,
-                marginBottom: '16px',
-                maxWidth: '480px',
-              }}
-            >
-              <span style={{ color: 'var(--accent)' }}>Building Ideas.</span>
-              {' '}
-              <span style={{ color: 'var(--accent-2)' }}>Exploring AI.</span>
-              {' '}
-              <span style={{ color: 'var(--text-2)' }}>Creating Solutions.</span>
+            {/* Tagline with Balanced Accent Hierarchy */}
+            <p className="font-display text-lg sm:text-xl font-semibold tracking-[-0.015em] leading-snug mb-5">
+              <span className="text-[var(--accent)]">Building Ideas.</span>{' '}
+              <span className="text-[var(--accent-2)]">Exploring AI.</span>{' '}
+              <span className="text-[var(--text-2)]">Creating Solutions.</span>
             </p>
 
-            {/* Description */}
-            <p
-              style={{ ...vis(320), color: 'var(--text-3)', lineHeight: 1.7, maxWidth: '440px', marginBottom: '36px', fontSize: '0.95rem' }}
-            >
+            {/* Lead Description */}
+            <p className="text-[15px] sm:text-base leading-[1.72] text-[var(--text-3)] max-w-[54ch] mb-9">
               {personal.heroDescription}
             </p>
 
-            {/* CTAs */}
-            <div style={{ ...vis(400), display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '36px' }}>
+            {/* Primary + Secondary Action Row */}
+            <div className="flex flex-wrap items-center gap-3 mb-9">
               <button
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-                className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-bold rounded-lg"
-                style={{
-                  background: 'var(--accent)',
-                  color: 'var(--accent-dark)',
-                  fontFamily: "'Space Grotesk', sans-serif",
-                  boxShadow: '0 4px 20px var(--accent-glow)',
-                  transition: 'transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s, filter 0.2s',
-                }}
-                onMouseEnter={e => {
-                  const el = e.currentTarget as HTMLElement
-                  el.style.transform = 'translateY(-2px)'
-                  el.style.boxShadow = '0 8px 28px var(--accent-glow)'
-                  el.style.filter = 'brightness(1.08)'
-                }}
-                onMouseLeave={e => {
-                  const el = e.currentTarget as HTMLElement
-                  el.style.transform = 'translateY(0)'
-                  el.style.boxShadow = '0 4px 20px var(--accent-glow)'
-                  el.style.filter = 'brightness(1)'
-                }}
+                type="button"
+                onClick={() =>
+                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+                }
+                className="group inline-flex items-center gap-2.5 px-6 py-3 min-h-[44px] text-sm font-semibold rounded-xl btn-primary cursor-pointer whitespace-nowrap shrink-0"
               >
                 View Projects
-                <ExternalLink size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-150 group-hover:translate-x-0.5"
+                />
               </button>
 
               <a
                 href={personal.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-lg border"
-                style={{
-                  borderColor: 'var(--border-2)',
-                  color: 'var(--text-2)',
-                  transition: 'border-color 0.2s, color 0.2s, transform 0.2s, background 0.2s',
-                }}
-                onMouseEnter={e => {
-                  const el = e.currentTarget as HTMLElement
-                  el.style.borderColor = 'var(--accent)'
-                  el.style.color = 'var(--accent)'
-                  el.style.background = 'var(--accent-dim)'
-                  el.style.transform = 'translateY(-2px)'
-                }}
-                onMouseLeave={e => {
-                  const el = e.currentTarget as HTMLElement
-                  el.style.borderColor = 'var(--border-2)'
-                  el.style.color = 'var(--text-2)'
-                  el.style.background = 'transparent'
-                  el.style.transform = 'translateY(0)'
-                }}
+                className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-medium rounded-xl btn-secondary whitespace-nowrap shrink-0"
               >
-                <Download size={14} />
+                <Download size={15} />
                 Resume
               </a>
 
@@ -213,181 +105,143 @@ export default function Hero() {
                 href={personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-lg border"
-                style={{
-                  borderColor: 'var(--border-2)',
-                  color: 'var(--text-2)',
-                  transition: 'border-color 0.2s, color 0.2s, transform 0.2s, background 0.2s',
-                }}
-                onMouseEnter={e => {
-                  const el = e.currentTarget as HTMLElement
-                  el.style.borderColor = 'var(--accent-2)'
-                  el.style.color = 'var(--accent-2)'
-                  el.style.background = 'var(--accent-dim2)'
-                  el.style.transform = 'translateY(-2px)'
-                }}
-                onMouseLeave={e => {
-                  const el = e.currentTarget as HTMLElement
-                  el.style.borderColor = 'var(--border-2)'
-                  el.style.color = 'var(--text-2)'
-                  el.style.background = 'transparent'
-                  el.style.transform = 'translateY(0)'
-                }}
+                className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-medium rounded-xl btn-secondary-cyan whitespace-nowrap shrink-0"
               >
-                <Github size={14} />
+                <Github size={15} />
                 GitHub
               </a>
             </div>
 
-            {/* Meta row */}
-            <div style={{ ...vis(480), display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
+            {/* Clean Contact & Location Metadata Line */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-[var(--text-3)]">
               <a
                 href={`mailto:${personal.email}`}
-                className="inline-flex items-center gap-1.5 text-xs font-mono"
-                style={{ color: 'var(--text-4)', transition: 'color 0.2s' }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-3)')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-4)')}
+                className="inline-flex items-center gap-2 hover:text-[var(--accent)] transition-colors duration-150"
               >
-                <Mail size={12} />
-                {personal.email}
+                <Mail size={14} className="text-[var(--accent)] shrink-0" />
+                <span className="font-mono-tech">{personal.email}</span>
               </a>
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono" style={{ color: 'var(--text-4)' }}>
-                <MapPin size={12} />
-                {personal.location}
+              <span className="text-[var(--text-4)] hidden sm:inline" aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-2">
+                <MapPin size={14} className="text-[var(--accent-2)] shrink-0" />
+                <span>{personal.location}</span>
               </span>
             </div>
           </div>
 
-          {/* ── Right: photo ── */}
-          <div style={vis(180)} className="hidden lg:flex flex-col items-center">
-            <div className="relative">
-              {/* Rotating gradient ring */}
-              {!reduced && (
-                <div
-                  className="absolute animate-spin-slow pointer-events-none"
-                  style={{
-                    inset: '-3px',
-                    borderRadius: '20px',
-                    background: `conic-gradient(var(--accent) 0deg 80deg, var(--accent-2) 80deg 160deg, transparent 160deg 360deg)`,
-                    opacity: 0.3,
-                    zIndex: 0,
-                  }}
-                />
-              )}
-
-              {/* Photo frame */}
+          {/* Right Column: Architectural Studio Portrait Frame */}
+          <div
+            className={`lg:col-span-5 flex justify-center lg:justify-end transition-[opacity,transform] duration-700 delay-100 ease-out ${
+              show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}
+          >
+            <div className="relative w-full max-w-[360px] sm:max-w-[390px]">
+              {/* Soft Ambient Aura behind Portrait */}
               <div
-                className="relative w-72 h-80 rounded-2xl overflow-hidden"
-                style={{
-                  border: '1px solid var(--border-2)',
-                  background: 'var(--surface)',
-                  zIndex: 1,
-                  boxShadow: '0 24px 64px var(--shadow)',
-                }}
-              >
-                <img
-                  src={personal.profilePhoto}
-                  alt={personal.name}
-                  className="w-full h-full object-cover object-top"
-                  style={{ transition: 'transform 0.5s ease' }}
-                  onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.03)')}
-                  onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
-                  onError={e => {
-                    const el = e.currentTarget as HTMLImageElement
-                    el.style.display = 'none'
-                    const p = el.parentElement
-                    if (p) {
-                      p.innerHTML += `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div style="width:76px;height:76px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;color:var(--accent);font-family:'Space Grotesk',sans-serif">MP</div><p style="font-size:0.65rem;color:var(--text-4);font-family:monospace;text-align:center;padding:0 1.5rem;line-height:1.5">Place photo at<br/>public/images/murgesh-profile.png</p></div>`
-                    }
-                  }}
-                />
+                className="absolute -inset-4 rounded-[28px] bg-gradient-to-br from-[var(--accent)]/15 via-[var(--accent-2)]/15 to-transparent blur-2xl pointer-events-none"
+                aria-hidden="true"
+              />
 
-                {/* Bottom gradient */}
-                <div
-                  className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
-                  style={{ background: 'linear-gradient(to top, var(--surface) 0%, transparent 100%)' }}
-                />
+              {/* Subtle Architectural Corner Registration Marks */}
+              <span
+                className="absolute -top-2 -left-2 w-5 h-5 border-t-2 border-l-2 border-[var(--accent)] rounded-tl-md pointer-events-none"
+                aria-hidden="true"
+              />
+              <span
+                className="absolute -bottom-2 -right-2 w-5 h-5 border-b-2 border-r-2 border-[var(--accent-2)] rounded-br-md pointer-events-none"
+                aria-hidden="true"
+              />
 
-                {/* GitHub handle tag */}
-                <div className="absolute bottom-4 left-4">
-                  <span
-                    className="text-[11px] font-mono px-2.5 py-1 rounded-md"
-                    style={{
-                      background: 'var(--accent-dim)',
-                      color: 'var(--accent)',
-                      border: '1px solid rgba(183,243,74,0.2)',
-                    }}
-                  >
-                    @{personal.githubHandle}
-                  </span>
-                </div>
-              </div>
+              {/* Outer Frame (r_outer = 20px, padding = 8px => r_inner = 12px) */}
+              <div className="relative rounded-[20px] p-2 bg-[var(--surface)] border border-[var(--border-strong)] shadow-[0_28px_64px_-20px_var(--shadow)]">
+                <div className="relative aspect-[4/4.6] w-full rounded-[12px] overflow-hidden bg-[var(--bg-2)]">
+                  {!imgError ? (
+                    <img
+                      src={personal.profilePhoto}
+                      alt={personal.name}
+                      referrerPolicy="no-referrer"
+                      onError={() => setImgError(true)}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.025]"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-[var(--surface)] p-6 text-center">
+                      <div className="w-20 h-20 rounded-2xl bg-[var(--accent-dim)] border border-[var(--border-strong)] flex items-center justify-center font-display text-2xl font-bold text-[var(--accent)]">
+                        MP
+                      </div>
+                      <p className="font-display text-base font-semibold text-[var(--text)]">
+                        {personal.name}
+                      </p>
+                      <p className="text-xs text-[var(--text-3)]">{personal.subtitle}</p>
+                    </div>
+                  )}
 
-              {/* CGPA chip */}
-              <div
-                className="absolute -left-12 bottom-20 text-center rounded-xl"
-                style={{
-                  padding: '10px 14px',
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border-2)',
-                  boxShadow: '0 8px 24px var(--shadow)',
-                  minWidth: '76px',
-                  zIndex: 2,
-                }}
-              >
-                <div
-                  className="text-xl font-bold leading-tight"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif", color: 'var(--accent)' }}
-                >
-                  {personal.cgpa}
-                </div>
-                <div className="text-[9px] font-mono uppercase tracking-widest mt-0.5" style={{ color: 'var(--text-4)' }}>
-                  CGPA
-                </div>
-              </div>
+                  {/* Measured Bottom Contrast Scrim for Overlaid Identity */}
+                  <div className="absolute inset-x-0 bottom-0 h-32 portrait-scrim pointer-events-none" />
 
-              {/* Projects chip */}
-              <div
-                className="absolute -right-12 top-12 text-center rounded-xl"
-                style={{
-                  padding: '10px 14px',
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border-2)',
-                  boxShadow: '0 8px 24px var(--shadow)',
-                  minWidth: '76px',
-                  zIndex: 2,
-                }}
-              >
-                <div
-                  className="text-xl font-bold leading-tight"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif", color: 'var(--accent-2)' }}
-                >
-                  4
-                </div>
-                <div className="text-[9px] font-mono uppercase tracking-widest mt-0.5" style={{ color: 'var(--text-4)' }}>
-                  Projects
+                  <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col gap-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <a
+                        href={personal.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono-tech text-xs font-medium text-[#B7F34A] hover:underline underline-offset-4"
+                      >
+                        @{personal.githubHandle}
+                      </a>
+                      <span className="font-mono-tech text-[11px] text-[#62D9E8]">
+                        {personal.subtitle}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#F4F7FA]/85 leading-snug">
+                      {personal.college}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
-
-            <p
-              className="mt-10 text-xs font-mono text-center leading-relaxed max-w-[220px]"
-              style={{ color: 'var(--text-4)' }}
-            >
-              {personal.college}
-            </p>
           </div>
         </div>
-      </div>
 
-      {/* Scroll cue */}
-      <div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        style={{ color: 'var(--text-4)', opacity: mounted ? 1 : 0, transition: 'opacity 0.6s ease 800ms' }}
-      >
-        <span className="text-[9px] font-mono tracking-[0.3em] uppercase">scroll</span>
-        <div className="animate-bounce-subtle">
-          <ArrowDown size={13} />
+        {/* Full-Width Verified Overview Strip */}
+        <div
+          className={`mt-14 lg:mt-16 border-t border-b border-[var(--border)] grid grid-cols-2 lg:grid-cols-4 transition-[opacity,transform] duration-700 delay-200 ease-out ${
+            show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
+        >
+          {overviewItems.map((item, idx) => (
+            <div
+              key={item.label}
+              className={`py-5 px-4 sm:px-5 ${
+                idx % 2 === 1 ? 'border-l border-[var(--border)]' : ''
+              } ${idx >= 2 ? 'border-t lg:border-t-0 lg:border-l border-[var(--border)]' : ''}`}
+            >
+              <div className="text-xs text-[var(--text-4)] mb-1">
+                {item.label}
+              </div>
+              <div
+                className={`text-sm sm:text-[15px] font-semibold text-[var(--text)] ${
+                  item.mono ? 'font-mono-tech' : 'font-display'
+                }`}
+              >
+                {item.value}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Minimal Scroll Prompt */}
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() =>
+              document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
+            }
+            aria-label="Scroll to About section"
+            className="inline-flex items-center gap-2 text-xs text-[var(--text-4)] hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer py-1 px-2"
+          >
+            <span className="font-mono-tech tracking-[0.14em]">Explore portfolio</span>
+            <ArrowDown size={13} />
+          </button>
         </div>
       </div>
     </section>

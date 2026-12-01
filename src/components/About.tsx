@@ -3,150 +3,141 @@ import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 import SectionHeader from './SectionHeader'
 import { personal } from '../data/portfolio'
 
-const TRAITS = [
-  { icon: Code2,         label: 'Software Development', desc: 'Learning to build web applications with modern frameworks and tools.' },
-  { icon: Brain,         label: 'Artificial Intelligence', desc: 'Exploring AI through hands-on projects using the Google Gemini API.' },
-  { icon: Lightbulb,     label: 'Real-World Problems', desc: 'Interested in building practical solutions that address everyday challenges.' },
-  { icon: GraduationCap, label: 'Continuous Learning', desc: 'Growing through academic coursework, personal projects and hackathons.' },
+const FOCUS_AREAS = [
+  {
+    icon: Code2,
+    label: 'Software Development',
+    desc: 'Learning to build web applications with modern frameworks and tools.',
+    accent: 'primary' as const,
+  },
+  {
+    icon: Brain,
+    label: 'Artificial Intelligence',
+    desc: 'Exploring AI through hands-on projects using the Google Gemini API.',
+    accent: 'secondary' as const,
+  },
+  {
+    icon: Lightbulb,
+    label: 'Real-World Problems',
+    desc: 'Interested in building practical solutions that address everyday challenges.',
+    accent: 'primary' as const,
+  },
+  {
+    icon: GraduationCap,
+    label: 'Continuous Learning',
+    desc: 'Growing through academic coursework, personal projects and hackathons.',
+    accent: 'secondary' as const,
+  },
 ]
 
-const FACTS = [
-  ['Degree', 'B.E. CSE'],
-  ['Semester', '3rd — 2028 batch'],
-  ['CGPA', '8.46 / 10'],
-  ['Location', 'Ranebennur, KA'],
+const PROFILE_FACTS = [
+  { label: 'Degree', value: 'B.E. CSE' },
+  { label: 'Semester', value: '3rd — 2028 batch' },
+  { label: 'CGPA', value: `${personal.cgpa} / 10` },
+  { label: 'Location', value: 'Ranebennur, KA' },
 ]
 
 export default function About() {
-  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>()
+  const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 })
 
   return (
-    <section id="about" className="py-28 relative">
+    <section id="about" className="py-24 lg:py-32 relative border-t border-[var(--border)]">
       <div className="max-w-6xl mx-auto px-6">
-        <SectionHeader index="00 — About" title="Who I Am" />
+        <SectionHeader
+          index="01. About"
+          title="Who I Am"
+          subtitle="Engineering fundamentals paired with curiosity for practical software and applied AI."
+        />
 
         <div
           ref={ref}
-          className="grid lg:grid-cols-[1fr_1fr] gap-14 items-start"
+          data-visible={isVisible}
+          className="reveal-block grid lg:grid-cols-12 gap-12 lg:gap-14 items-start"
         >
-          {/* Text column */}
-          <div
-            style={{
-              opacity: isVisible ? 1 : 0,
-              transform: isVisible ? 'translateX(0)' : 'translateX(-20px)',
-              transition: 'opacity 0.65s ease, transform 0.65s cubic-bezier(0.16,1,0.3,1)',
-            }}
-          >
-            <div className="space-y-5 mb-8">
-              {[
-                <>I'm a third-semester Computer Science Engineering student at P.E.S. Institute of Technology and Management, currently pursuing my B.E. with a CGPA of <strong style={{ color: 'var(--text)', fontWeight: 600 }}>8.46/10</strong>.</>,
-                <>My interest in technology started with wanting to understand how software works, and that curiosity has grown into building actual projects. Right now I focus on web development and exploring how AI tools like the Google Gemini API can make applications genuinely smarter.</>,
-                <>Beyond coursework, I've built projects spanning plant care AI, rainwater harvesting feasibility and multilingual sentiment analysis — each one pushing me to learn something new and practical.</>,
-                <>I've also participated in hackathons including the Smart India Hackathon and Code Arena 2026 at BIET, Davanagere, gaining experience working in teams under pressure.</>,
-              ].map((para, i) => (
-                <p
-                  key={i}
-                  className="text-sm leading-relaxed"
-                  style={{ color: 'var(--text-3)' }}
-                >
-                  {para}
-                </p>
-              ))}
-            </div>
+          {/* Narrative Column */}
+          <div className="lg:col-span-6 space-y-5">
+            <p className="text-base sm:text-[17px] leading-[1.75] text-[var(--text-2)]">
+              I'm a third-semester Computer Science Engineering student at P.E.S. Institute of
+              Technology and Management, currently pursuing my B.E. with a CGPA of{' '}
+              <strong className="font-mono-tech font-semibold text-[var(--accent)]">
+                8.46/10
+              </strong>
+              .
+            </p>
 
-            {/* Quick facts grid */}
-            <div className="grid grid-cols-2 gap-2.5 mb-6">
-              {FACTS.map(([k, v]) => (
-                <div
-                  key={k}
-                  className="rounded-lg px-4 py-3"
-                  style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
-                >
-                  <div
-                    className="text-[9px] font-mono uppercase tracking-widest mb-1"
-                    style={{ color: 'var(--text-4)' }}
-                  >
-                    {k}
-                  </div>
-                  <div className="text-sm font-medium" style={{ color: 'var(--text-2)' }}>
-                    {v}
-                  </div>
+            <p className="text-[15px] leading-[1.75] text-[var(--text-3)]">
+              My interest in technology started with wanting to understand how software works, and
+              that curiosity has grown into building actual projects. Right now I focus on web
+              development and exploring how AI tools like the Google Gemini API can make
+              applications genuinely smarter.
+            </p>
+
+            <p className="text-[15px] leading-[1.75] text-[var(--text-3)]">
+              Beyond coursework, I've built projects spanning plant care AI, rainwater harvesting
+              feasibility and multilingual sentiment analysis — each one pushing me to learn
+              something new and practical.
+            </p>
+
+            <p className="text-[15px] leading-[1.75] text-[var(--text-3)]">
+              I've also participated in hackathons including the Smart India Hackathon and Code
+              Arena 2026 at BIET, Davanagere, gaining experience working in teams under pressure.
+            </p>
+
+            {/* Hairline Profile Metadata Strip */}
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 pt-6 mt-6 border-t border-[var(--border)]">
+              {PROFILE_FACTS.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="text-xs text-[var(--text-4)] mb-1">{label}</dt>
+                  <dd className="text-sm font-semibold text-[var(--text)] font-mono-tech">
+                    {value}
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
             {/* Resume CTA */}
-            <a
-              href={personal.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg border"
-              style={{
-                borderColor: 'var(--border-2)',
-                color: 'var(--text-2)',
-                transition: 'border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s',
-              }}
-              onMouseEnter={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.borderColor = 'var(--accent)'
-                el.style.color = 'var(--accent)'
-                el.style.background = 'var(--accent-dim)'
-                el.style.transform = 'translateY(-2px)'
-              }}
-              onMouseLeave={e => {
-                const el = e.currentTarget as HTMLElement
-                el.style.borderColor = 'var(--border-2)'
-                el.style.color = 'var(--text-2)'
-                el.style.background = 'transparent'
-                el.style.transform = 'translateY(0)'
-              }}
-            >
-              <Download size={14} />
-              View Resume
-            </a>
+            <div className="pt-4">
+              <a
+                href={personal.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] text-sm font-semibold rounded-xl btn-secondary whitespace-nowrap"
+              >
+                <Download size={15} />
+                View Resume
+              </a>
+            </div>
           </div>
 
-          {/* Traits grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {TRAITS.map(({ icon: Icon, label, desc }, i) => (
-              <div
-                key={label}
-                className="p-5 rounded-lg"
-                style={{
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border)',
-                  opacity: isVisible ? 1 : 0,
-                  transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-                  transition: `opacity 0.6s ease ${i * 80}ms, transform 0.6s cubic-bezier(0.16,1,0.3,1) ${i * 80}ms, border-color 0.2s, box-shadow 0.2s`,
-                }}
-                onMouseEnter={e => {
-                  const el = e.currentTarget as HTMLElement
-                  el.style.borderColor = 'rgba(183,243,74,0.3)'
-                  el.style.boxShadow = '0 8px 24px var(--shadow)'
-                }}
-                onMouseLeave={e => {
-                  const el = e.currentTarget as HTMLElement
-                  el.style.borderColor = 'var(--border)'
-                  el.style.boxShadow = 'none'
-                }}
-              >
+          {/* Focus Areas Grid */}
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {FOCUS_AREAS.map(({ icon: Icon, label, desc, accent }) => {
+              const isSecondary = accent === 'secondary'
+              return (
                 <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center mb-4"
-                  style={{ background: 'var(--accent-dim)' }}
+                  key={label}
+                  className="surface-card surface-card-interactive rounded-2xl p-6 flex flex-col justify-between"
                 >
-                  <Icon size={18} style={{ color: 'var(--accent)' }} />
+                  <div>
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center mb-5 ${
+                        isSecondary
+                          ? 'bg-[var(--accent-dim2)] text-[var(--accent-2)]'
+                          : 'bg-[var(--accent-dim)] text-[var(--accent)]'
+                      }`}
+                    >
+                      <Icon size={19} />
+                    </div>
+                    <h3 className="font-display text-base font-semibold tracking-[-0.015em] text-[var(--text)] mb-2">
+                      {label}
+                    </h3>
+                    <p className="text-sm leading-[1.65] text-[var(--text-3)]">
+                      {desc}
+                    </p>
+                  </div>
                 </div>
-                <h3
-                  className="font-semibold text-sm mb-2"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif", color: 'var(--text)' }}
-                >
-                  {label}
-                </h3>
-                <p className="text-xs leading-relaxed" style={{ color: 'var(--text-3)' }}>
-                  {desc}
-                </p>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>
