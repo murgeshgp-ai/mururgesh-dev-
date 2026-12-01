@@ -325,6 +325,120 @@ html.theme-transitioning *::after {
 }
 
 /* ════════════════════════════════════════════════════
+   SKILLS 3D BENTO SHOWCASE (SCOPED)
+   ════════════════════════════════════════════════════ */
+
+.skills-showcase {
+  --sk-bg:            #080D18;
+  --sk-card:          #131F30;
+  --sk-card-top:      #172539;
+  --sk-tile:          rgba(8, 13, 24, 0.48);
+  --sk-tile-hover:    rgba(18, 30, 48, 0.92);
+  --sk-text:          #F4F7FA;
+  --sk-muted:         #A0ADBD;
+  --sk-border:        rgba(244, 247, 250, 0.08);
+  --sk-border-hi:     rgba(244, 247, 250, 0.16);
+  --sk-edge-shine:    rgba(244, 247, 250, 0.09);
+  --sk-accent:        #B7F34A;
+  --sk-accent-2:      #62D9E8;
+  --sk-glow-1:        rgba(183, 243, 74, 0.15);
+  --sk-glow-2:        rgba(98, 217, 232, 0.16);
+  --sk-rim-1:         rgba(183, 243, 74, 0.42);
+  --sk-rim-2:         rgba(98, 217, 232, 0.44);
+  --sk-shadow-rest:   0 1px 0 rgba(255, 255, 255, 0.04) inset,
+                      0 10px 26px -14px rgba(2, 6, 14, 0.72),
+                      0 2px 6px -2px rgba(2, 6, 14, 0.55);
+  --sk-shadow-hover:  0 1px 0 rgba(255, 255, 255, 0.09) inset,
+                      0 26px 54px -18px rgba(2, 6, 14, 0.88),
+                      0 8px 18px -6px rgba(2, 6, 14, 0.65);
+  background-color: var(--sk-bg);
+}
+
+[data-theme="light"] .skills-showcase {
+  --sk-bg:            #F5F7F2;
+  --sk-card:          #FFFFFF;
+  --sk-card-top:      #FFFFFF;
+  --sk-tile:          rgba(245, 247, 242, 0.78);
+  --sk-tile-hover:    #F5F7F2;
+  --sk-text:          #17231C;
+  --sk-muted:         #536358;
+  --sk-border:        rgba(23, 35, 28, 0.10);
+  --sk-border-hi:     rgba(23, 35, 28, 0.19);
+  --sk-edge-shine:    rgba(255, 255, 255, 0.9);
+  --sk-accent:        #557D20;
+  --sk-accent-2:      #087E8B;
+  --sk-glow-1:        rgba(85, 125, 32, 0.10);
+  --sk-glow-2:        rgba(8, 126, 139, 0.11);
+  --sk-rim-1:         rgba(85, 125, 32, 0.34);
+  --sk-rim-2:         rgba(8, 126, 139, 0.36);
+  --sk-shadow-rest:   0 1px 0 rgba(255, 255, 255, 0.9) inset,
+                      0 8px 22px -12px rgba(23, 35, 28, 0.10),
+                      0 2px 5px -2px rgba(23, 35, 28, 0.06);
+  --sk-shadow-hover:  0 1px 0 rgba(255, 255, 255, 1) inset,
+                      0 24px 48px -18px rgba(23, 35, 28, 0.16),
+                      0 8px 16px -6px rgba(23, 35, 28, 0.09);
+}
+
+.skill-panel-3d {
+  background: linear-gradient(168deg, var(--sk-card-top) 0%, var(--sk-card) 58%);
+  border: 1px solid var(--sk-border);
+  box-shadow: var(--sk-shadow-rest);
+  transform-style: preserve-3d;
+  transition: border-color 0.25s ease, box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-panel-3d:hover {
+  border-color: var(--sk-rim-1);
+  box-shadow: var(--sk-shadow-hover), 0 0 0 1px var(--sk-glow-1);
+}
+
+.skill-panel-3d[data-tone="secondary"]:hover {
+  border-color: var(--sk-rim-2);
+  box-shadow: var(--sk-shadow-hover), 0 0 0 1px var(--sk-glow-2);
+}
+
+.skill-tech-tile {
+  background-color: var(--sk-tile);
+  border: 1px solid var(--sk-border);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease,
+              box-shadow 0.22s ease;
+}
+
+.skill-tech-tile:hover {
+  background-color: var(--sk-tile-hover);
+  border-color: var(--sk-rim-1);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px rgba(2, 6, 14, 0.55);
+}
+
+[data-theme="light"] .skill-tech-tile:hover {
+  box-shadow: 0 10px 20px -12px rgba(23, 35, 28, 0.14);
+}
+
+.skill-tech-tile[data-tone="secondary"]:hover {
+  border-color: var(--sk-rim-2);
+}
+
+.skills-grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 72% 65% at 50% 45%, #000 18%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 65% at 50% 45%, #000 18%, transparent 100%);
+}
+
+.skills-orb-primary {
+  background: radial-gradient(circle, var(--sk-glow-1) 0%, transparent 70%);
+}
+
+.skills-orb-secondary {
+  background: radial-gradient(circle, var(--sk-glow-2) 0%, transparent 70%);
+}
+
+/* ════════════════════════════════════════════════════
    REDUCED MOTION
    ════════════════════════════════════════════════════ */
 
@@ -339,6 +453,8 @@ html.theme-transitioning *::after {
   }
   .surface-card-interactive:hover,
   .project-card-hover:hover,
+  .skill-panel-3d:hover,
+  .skill-tech-tile:hover,
   .btn-primary:hover,
   .btn-secondary:hover,
   .btn-secondary-cyan:hover {
