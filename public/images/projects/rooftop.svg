@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#090f1a"/>
+  <pattern id="g" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#101828" stroke-width="1"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <ellipse cx="400" cy="225" rx="280" ry="160" fill="rgba(57,255,20,0.03)"/>
+  <!-- Dashboard frame -->
+  <rect x="80" y="60" width="640" height="330" rx="8" fill="#0c1520" stroke="#162030" stroke-width="1.5"/>
+  <rect x="80" y="60" width="640" height="40" rx="8" fill="#101c2a"/>
+  <rect x="80" y="88" width="640" height="12" fill="#101c2a"/>
+  <circle cx="108" cy="80" r="6" fill="#162030"/>
+  <circle cx="128" cy="80" r="6" fill="#162030"/>
+  <circle cx="148" cy="80" r="6" fill="#39ff14" fill-opacity="0.5"/>
+  <text x="200" y="85" fill="#39ff14" font-family="monospace" font-size="12" opacity="0.8">Rooftop Recharge Feasibility Calculator</text>
+  <!-- Building illustration -->
+  <rect x="100" y="180" width="80" height="150" fill="#101c2a" stroke="#1a2e40" stroke-width="1"/>
+  <rect x="120" y="200" width="20" height="25" fill="#162030"/>
+  <rect x="145" y="200" width="20" height="25" fill="#162030"/>
+  <rect x="120" y="235" width="20" height="25" fill="#162030"/>
+  <rect x="145" y="235" width="20" height="25" fill="#162030"/>
+  <rect x="120" y="270" width="20" height="25" fill="#162030"/>
+  <rect x="145" y="270" width="20" height="25" fill="#162030"/>
+  <!-- Roof -->
+  <polygon points="85,180 140,140 195,180" fill="#152030" stroke="#1a3545" stroke-width="1.5"/>
+  <!-- Rain drops -->
+  <line x1="110" y1="110" x2="106" y2="125" stroke="#39aeff" stroke-width="1.5" opacity="0.6"/>
+  <line x1="130" y1="105" x2="126" y2="120" stroke="#39aeff" stroke-width="1.5" opacity="0.6"/>
+  <line x1="150" y1="108" x2="146" y2="123" stroke="#39aeff" stroke-width="1.5" opacity="0.6"/>
+  <line x1="170" y1="105" x2="166" y2="120" stroke="#39aeff" stroke-width="1.5" opacity="0.4"/>
+  <!-- Collection arrow -->
+  <path d="M140 143 L140 155" stroke="#39ff14" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- Input panel -->
+  <rect x="230" y="110" width="200" height="210" rx="6" fill="#0c1520" stroke="#162030" stroke-width="1"/>
+  <text x="244" y="132" fill="#39ff14" font-family="monospace" font-size="10" opacity="0.8">INPUT PARAMETERS</text>
+  <text x="244" y="158" fill="#666" font-family="monospace" font-size="9">Rooftop Area (m²)</text>
+  <rect x="244" y="164" width="172" height="24" rx="3" fill="#101c2a" stroke="#1e3040" stroke-width="1"/>
+  <text x="254" y="181" fill="#c8d8e8" font-family="monospace" font-size="11">150</text>
+  <text x="244" y="206" fill="#666" font-family="monospace" font-size="9">Annual Rainfall (mm)</text>
+  <rect x="244" y="212" width="172" height="24" rx="3" fill="#101c2a" stroke="#1e3040" stroke-width="1"/>
+  <text x="254" y="229" fill="#c8d8e8" font-family="monospace" font-size="11">850</text>
+  <text x="244" y="254" fill="#666" font-family="monospace" font-size="9">Soil Type</text>
+  <rect x="244" y="260" width="172" height="24" rx="3" fill="#101c2a" stroke="#1e3040" stroke-width="1"/>
+  <text x="254" y="277" fill="#c8d8e8" font-family="monospace" font-size="11">Red Laterite</text>
+  <rect x="244" y="296" width="172" height="28" rx="4" fill="#39ff14" opacity="0.9"/>
+  <text x="310" y="315" fill="#0a0a0a" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">CALCULATE</text>
+  <!-- Result panel -->
+  <rect x="450" y="110" width="250" height="210" rx="6" fill="#0c1520" stroke="#162030" stroke-width="1"/>
+  <text x="464" y="132" fill="#39ff14" font-family="monospace" font-size="10" opacity="0.8">FEASIBILITY RESULT</text>
+  <!-- Score arc representation -->
+  <circle cx="575" cy="195" r="52" stroke="#162030" stroke-width="8" fill="none"/>
+  <circle cx="575" cy="195" r="52" stroke="#39ff14" stroke-width="8" fill="none" stroke-dasharray="228 100" stroke-dashoffset="66" stroke-linecap="round" opacity="0.85"/>
+  <text x="575" y="188" fill="#39ff14" font-family="monospace" font-size="20" font-weight="bold" text-anchor="middle">78%</text>
+  <text x="575" y="204" fill="#666" font-family="monospace" font-size="9" text-anchor="middle">FEASIBILITY</text>
+  <rect x="464" y="258" width="222" height="1" fill="#162030"/>
+  <text x="464" y="278" fill="#aaaaaa" font-family="monospace" font-size="9">Harvestable volume: ~95,625 L/yr</text>
+  <text x="464" y="293" fill="#aaaaaa" font-family="monospace" font-size="9">Recharge potential: HIGH</text>
+  <text x="464" y="308" fill="#39ff14" font-family="monospace" font-size="9" opacity="0.7">Recommendation: Feasible</text>
+  <text x="400" y="420" fill="#39ff14" font-family="monospace" font-size="13" text-anchor="middle" opacity="0.6">Rooftop Recharge Feasibility</text>
+</svg>

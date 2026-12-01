@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0d1a0f"/>
+  <!-- Background grid -->
+  <pattern id="g" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a2e1c" stroke-width="1"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <!-- Glow -->
+  <ellipse cx="400" cy="225" rx="280" ry="180" fill="rgba(57,255,20,0.04)"/>
+  <!-- Dashboard frame -->
+  <rect x="80" y="60" width="640" height="330" rx="8" fill="#0f1f11" stroke="#1e3320" stroke-width="1.5"/>
+  <!-- Top bar -->
+  <rect x="80" y="60" width="640" height="40" rx="8" fill="#141f15"/>
+  <rect x="80" y="88" width="640" height="12" fill="#141f15"/>
+  <circle cx="108" cy="80" r="6" fill="#1e3320"/>
+  <circle cx="128" cy="80" r="6" fill="#1e3320"/>
+  <circle cx="148" cy="80" r="6" fill="#39ff14" fill-opacity="0.6"/>
+  <text x="200" y="85" fill="#39ff14" font-family="monospace" font-size="12" opacity="0.8">SproutCare — Plant Care AI</text>
+  <!-- Sidebar -->
+  <rect x="80" y="100" width="140" height="290" fill="#0d180e"/>
+  <rect x="92" y="120" width="116" height="32" rx="4" fill="#1a3020"/>
+  <text x="104" y="141" fill="#39ff14" font-family="monospace" font-size="11">My Plants</text>
+  <rect x="92" y="160" width="116" height="28" rx="4" fill="transparent"/>
+  <text x="104" y="179" fill="#3a5a3c" font-family="monospace" font-size="11">Reminders</text>
+  <rect x="92" y="195" width="116" height="28" rx="4" fill="transparent"/>
+  <text x="104" y="214" fill="#3a5a3c" font-family="monospace" font-size="11">AI Identify</text>
+  <rect x="92" y="230" width="116" height="28" rx="4" fill="transparent"/>
+  <text x="104" y="249" fill="#3a5a3c" font-family="monospace" font-size="11">Health Score</text>
+  <!-- Main content -->
+  <!-- Plant card 1 -->
+  <rect x="240" y="110" width="140" height="120" rx="6" fill="#0f1f11" stroke="#1e3320" stroke-width="1"/>
+  <rect x="240" y="110" width="140" height="60" rx="6" fill="#152218"/>
+  <rect x="240" y="148" width="140" height="22" fill="#152218"/>
+  <!-- Leaf icon simplified -->
+  <path d="M295 125 Q310 110 325 125 Q315 145 295 140 Z" fill="#39ff14" opacity="0.7"/>
+  <path d="M310 140 L310 155" stroke="#39ff14" stroke-width="1.5" opacity="0.5"/>
+  <text x="252" y="185" fill="#c8e8ca" font-family="monospace" font-size="10">Monstera</text>
+  <rect x="252" y="192" width="40" height="6" rx="3" fill="#39ff14" opacity="0.3"/>
+  <rect x="252" y="192" width="28" height="6" rx="3" fill="#39ff14" opacity="0.7"/>
+  <text x="252" y="218" fill="#3a6a3c" font-family="monospace" font-size="9">Score: 87</text>
+  <!-- Plant card 2 -->
+  <rect x="395" y="110" width="140" height="120" rx="6" fill="#0f1f11" stroke="#1e3320" stroke-width="1"/>
+  <rect x="395" y="110" width="140" height="60" rx="6" fill="#1a2010"/>
+  <rect x="395" y="148" width="140" height="22" fill="#1a2010"/>
+  <path d="M448 118 Q458 108 468 118 Q465 132 455 135 Q445 132 448 118 Z" fill="#5adf5a" opacity="0.6"/>
+  <path d="M455 118 L455 112" stroke="#5adf5a" stroke-width="1.5" opacity="0.4"/>
+  <path d="M462 125 Q472 118 475 128" stroke="#5adf5a" stroke-width="1" fill="none" opacity="0.4"/>
+  <text x="407" y="185" fill="#c8e8ca" font-family="monospace" font-size="10">Tulsi</text>
+  <rect x="407" y="192" width="40" height="6" rx="3" fill="#39ff14" opacity="0.3"/>
+  <rect x="407" y="192" width="36" height="6" rx="3" fill="#39ff14" opacity="0.7"/>
+  <text x="407" y="218" fill="#3a6a3c" font-family="monospace" font-size="9">Score: 94</text>
+  <!-- Reminders panel -->
+  <rect x="240" y="246" width="295" height="130" rx="6" fill="#0f1f11" stroke="#1e3320" stroke-width="1"/>
+  <text x="254" y="266" fill="#39ff14" font-family="monospace" font-size="10" opacity="0.8">CARE REMINDERS</text>
+  <rect x="254" y="274" width="8" height="8" rx="2" fill="#f59e0b" opacity="0.8"/>
+  <text x="268" y="282" fill="#aaaaaa" font-family="monospace" font-size="9">Water Monstera — Overdue</text>
+  <rect x="254" y="290" width="8" height="8" rx="2" fill="#39ff14" opacity="0.6"/>
+  <text x="268" y="298" fill="#aaaaaa" font-family="monospace" font-size="9">Fertilise Tulsi — Due Today</text>
+  <rect x="254" y="306" width="8" height="8" rx="2" fill="#3a6a9c" opacity="0.6"/>
+  <text x="268" y="314" fill="#aaaaaa" font-family="monospace" font-size="9">Prune Aloe — In 3 days</text>
+  <rect x="254" y="322" width="8" height="8" rx="2" fill="#3a6a9c" opacity="0.6"/>
+  <text x="268" y="330" fill="#aaaaaa" font-family="monospace" font-size="9">Water Peace Lily — In 5 days</text>
+  <!-- AI badge -->
+  <rect x="554" y="246" width="150" height="130" rx="6" fill="#0f1a10" stroke="#1e3320" stroke-width="1"/>
+  <text x="568" y="268" fill="#39ff14" font-family="monospace" font-size="10" opacity="0.8">AI ASSISTANT</text>
+  <rect x="562" y="276" width="130" height="36" rx="4" fill="#152218"/>
+  <text x="572" y="292" fill="#888888" font-family="monospace" font-size="8">What's wrong with my</text>
+  <text x="572" y="304" fill="#888888" font-family="monospace" font-size="8">Monstera leaves?</text>
+  <rect x="562" y="318" width="130" height="44" rx="4" fill="#0d2010"/>
+  <text x="572" y="332" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.9">Gemini AI: Yellow leaves</text>
+  <text x="572" y="344" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.9">may indicate overwatering.</text>
+  <text x="572" y="356" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.9">Check soil moisture first.</text>
+  <!-- Label -->
+  <text x="400" y="420" fill="#39ff14" font-family="monospace" font-size="13" text-anchor="middle" opacity="0.6">PlantCare AI — SproutCare</text>
+</svg>

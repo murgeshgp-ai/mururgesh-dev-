@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0a0a12"/>
+  <pattern id="g" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#141420" stroke-width="1"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <ellipse cx="400" cy="225" rx="300" ry="170" fill="rgba(57,255,20,0.025)"/>
+  <!-- Dashboard frame -->
+  <rect x="80" y="60" width="640" height="330" rx="8" fill="#0d0d18" stroke="#1a1a28" stroke-width="1.5"/>
+  <rect x="80" y="60" width="640" height="40" rx="8" fill="#11111e"/>
+  <rect x="80" y="88" width="640" height="12" fill="#11111e"/>
+  <circle cx="108" cy="80" r="6" fill="#1a1a28"/>
+  <circle cx="128" cy="80" r="6" fill="#1a1a28"/>
+  <circle cx="148" cy="80" r="6" fill="#39ff14" fill-opacity="0.5"/>
+  <text x="200" y="85" fill="#39ff14" font-family="monospace" font-size="12" opacity="0.8">SentimentAI — Multilingual Analysis</text>
+  <!-- Input box -->
+  <rect x="100" y="115" width="380" height="80" rx="6" fill="#0d0d18" stroke="#1a1a28" stroke-width="1"/>
+  <text x="115" y="135" fill="#39ff14" font-family="monospace" font-size="9" opacity="0.7">COMMENT INPUT</text>
+  <text x="115" y="155" fill="#888" font-family="monospace" font-size="10">यह प्रोडक्ट बहुत अच्छा है! Really</text>
+  <text x="115" y="170" fill="#888" font-family="monospace" font-size="10">helpful app, ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ</text>
+  <rect x="420" y="135" width="80" height="28" rx="4" fill="#39ff14" opacity="0.9"/>
+  <text x="460" y="154" fill="#0a0a0a" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">ANALYZE</text>
+  <!-- Result card -->
+  <rect x="100" y="210" width="180" height="150" rx="6" fill="#0d1a0d" stroke="#1a2a1a" stroke-width="1"/>
+  <text x="115" y="230" fill="#39ff14" font-family="monospace" font-size="9" opacity="0.8">SENTIMENT RESULT</text>
+  <rect x="115" y="238" width="150" height="22" rx="4" fill="#1a3020"/>
+  <text x="145" y="254" fill="#39ff14" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">POSITIVE</text>
+  <text x="115" y="278" fill="#666" font-family="monospace" font-size="9">Confidence</text>
+  <rect x="115" y="284" width="150" height="8" rx="4" fill="#1a1a28"/>
+  <rect x="115" y="284" width="130" height="8" rx="4" fill="#39ff14" opacity="0.75"/>
+  <text x="270" y="292" fill="#39ff14" font-family="monospace" font-size="8">87%</text>
+  <text x="115" y="312" fill="#666" font-family="monospace" font-size="9">Language Detected</text>
+  <text x="115" y="328" fill="#aaa" font-family="monospace" font-size="9">Hindi / Hinglish / Kannada</text>
+  <text x="115" y="346" fill="#39ff14" font-family="monospace" font-size="8" opacity="0.6">Keywords: अच्छा, helpful, ಚೆನ್ನ</text>
+  <!-- Analytics panel -->
+  <rect x="300" y="210" width="180" height="150" rx="6" fill="#0d0d18" stroke="#1a1a28" stroke-width="1"/>
+  <text x="315" y="230" fill="#39ff14" font-family="monospace" font-size="9" opacity="0.8">DISTRIBUTION</text>
+  <!-- Bar chart -->
+  <rect x="320" y="310" width="20" height="60" rx="2" fill="#39ff14" opacity="0.75" transform="translate(0,-60) scale(1,-1) translate(0,-250)"/>
+  <rect x="320" y="250" width="20" height="60" rx="2" fill="#39ff14" opacity="0.75"/>
+  <rect x="348" y="265" width="20" height="45" rx="2" fill="#f59e0b" opacity="0.65"/>
+  <rect x="376" y="280" width="20" height="30" rx="2" fill="#666" opacity="0.6"/>
+  <rect x="404" y="290" width="20" height="20" rx="2" fill="#3a6a9c" opacity="0.6"/>
+  <text x="324" y="324" fill="#555" font-family="monospace" font-size="7">Pos</text>
+  <text x="350" y="324" fill="#555" font-family="monospace" font-size="7">Neg</text>
+  <text x="378" y="324" fill="#555" font-family="monospace" font-size="7">Neu</text>
+  <text x="406" y="324" fill="#555" font-family="monospace" font-size="7">Mix</text>
+  <text x="390" y="354" fill="#888" font-family="monospace" font-size="8">Total: 20 comments</text>
+  <!-- Language breakdown -->
+  <rect x="500" y="210" width="220" height="150" rx="6" fill="#0d0d18" stroke="#1a1a28" stroke-width="1"/>
+  <text x="515" y="230" fill="#39ff14" font-family="monospace" font-size="9" opacity="0.8">LANGUAGE BREAKDOWN</text>
+  <text x="515" y="258" fill="#aaa" font-family="monospace" font-size="9">English</text>
+  <rect x="515" y="264" width="190" height="6" rx="3" fill="#1a1a28"/>
+  <rect x="515" y="264" width="114" height="6" rx="3" fill="#39ff14" opacity="0.6"/>
+  <text x="635" y="270" fill="#666" font-family="monospace" font-size="8">60%</text>
+  <text x="515" y="286" fill="#aaa" font-family="monospace" font-size="9">Hindi / Hinglish</text>
+  <rect x="515" y="292" width="190" height="6" rx="3" fill="#1a1a28"/>
+  <rect x="515" y="292" width="76" height="6" rx="3" fill="#f59e0b" opacity="0.6"/>
+  <text x="635" y="298" fill="#666" font-family="monospace" font-size="8">40%</text>
+  <text x="515" y="314" fill="#aaa" font-family="monospace" font-size="9">Kannada</text>
+  <rect x="515" y="320" width="190" height="6" rx="3" fill="#1a1a28"/>
+  <rect x="515" y="320" width="38" height="6" rx="3" fill="#3a6a9c" opacity="0.7"/>
+  <text x="635" y="326" fill="#666" font-family="monospace" font-size="8">20%</text>
+  <text x="515" y="348" fill="#555" font-family="monospace" font-size="8">Powered by Google Gemini API</text>
+  <text x="400" y="420" fill="#39ff14" font-family="monospace" font-size="13" text-anchor="middle" opacity="0.6">SentimentAI — Multilingual Sentiment Analysis</text>
+</svg>
